@@ -75,8 +75,8 @@ def head(title, desc, p):
 """
 
 
-NAV = [("apps", "index.html#apps", "Apps"), ("websites", "index.html#websites", "Websites"),
-       ("support", "support.html", "Support"), ("privacy", "privacy-policy.html", "Privacy"),
+NAV = [("desclock", "apps/DesClock.html", "DesClock"), ("visarypdf", "apps/VisaryPDF.html", "VisaryPDF"),
+       ("websites", "index.html#websites", "Websites"), ("privacy", "privacy-policy.html", "Privacy"),
        ("terms", "terms.html", "Terms")]
 
 
@@ -90,7 +90,7 @@ def header(active, p):
     <nav class="nav" aria-label="Main">
 {links}
     </nav>
-    <a class="btn btn-navy btn-sm" href="{p}index.html#apps">Get the apps</a>
+    <a class="btn btn-ink btn-sm" href="{p}support.html">Get support</a>
   </div>
 </header>
 """
@@ -101,7 +101,8 @@ def footer(p):
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <img src="{p}assets/brand/wordmark-white.svg" alt="VISHVPlus" width="888" height="178">
-      <p>Focused Windows apps and online services, built to be fast, dependable and simple to use.</p>
+      <h2>Our approach</h2>
+      <p>We make focused software that respects your time, your attention and your data. Small tools, done properly.</p>
     </div>
     <div>
       <h2>Apps</h2>
@@ -165,49 +166,6 @@ SITES = [
 ]
 
 
-def app_card(key, p, h="h3"):
-    a = APPS[key]
-    chips = "".join(f'<span class="chip">{c}</span>' for c in a["chips"])
-    return f"""<article class="card">
-  <div class="card-top">
-    <img class="app-icon" src="{p}{a['icon']}" alt="" width="64" height="64" loading="lazy" decoding="async">
-    <div><{h}>{a['name']}</{h}><div class="kind">{a['kind']}</div></div>
-  </div>
-  <p>{a['card']}</p>
-  <div class="chips"><span class="chip chip-ok">Available now</span>{chips}</div>
-  <div class="card-actions">
-    <a class="btn btn-navy btn-sm" href="{p}{a['page']}">Learn more<span class="sr-only"> about {a['name']}</span></a>
-    <a class="text-link ext" href="{a['store']}"{EXT}>Microsoft Store</a>
-  </div>
-</article>"""
-
-
-def site_card(s, h="h3"):
-    chips = "".join(f'<span class="chip">{c}</span>' for c in s["chips"])
-    return f"""<article class="card">
-  <div class="card-top">
-    <span class="monogram{s['tone']}" aria-hidden="true">{s['mono']}</span>
-    <div><{h}>{s['name']}</{h}><div class="kind">{s['kind']}</div></div>
-  </div>
-  <p>{s['text']}</p>
-  <div class="chips">{chips}</div>
-  <div class="card-actions">
-    <a class="btn btn-outline btn-sm" href="{s['url']}"{EXT}>Visit {s['domain']} &#8599;</a>
-  </div>
-</article>"""
-
-
-ICONS = {
-    "lock": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
-    "bolt": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
-    "chat": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg>',
-}
-
-
-def principle(icon, title, text):
-    return f'<article class="card principle"><span class="icon">{ICONS[icon]}</span><h3>{title}</h3><p>{text}</p></article>'
-
-
 def band(p, title, text, btn_href, btn_label):
     return f"""<section class="section band-wrap"><div class="wrap">
   <div class="band">
@@ -220,54 +178,72 @@ def band(p, title, text, btn_href, btn_label):
 
 # ---------------------------------------------------------------- home
 
+def product_tile(p, href, ext, art, kind, name, text, cta):
+    target = EXT if ext else ""
+    return f"""<a class="tile" href="{href}"{target}>
+  <div class="tile-art {art[0]}" aria-hidden="true">{art[1]}</div>
+  <div class="tile-body"><span class="kicker">{kind}</span><h3>{name}</h3><p>{text}</p><span class="tile-cta">{cta}</span></div>
+</a>"""
+
+
 def build_home():
     p = ""
     out = head("VISHVPlus — Windows apps and online services",
                "VISHVPlus makes DesClock and VisaryPDF for Windows, and runs hostinwork.com for web hosting and luvrluvr.com for online dating.", p)
     out += header("", p)
+    dc, vp = APPS["desclock"], APPS["visarypdf"]
+    icon = lambda a: f'<img src="{p}{a["icon_lg"]}" alt="" width="160" height="160" loading="lazy" decoding="async">'
     out += f"""<main id="main">
-<section class="hero">
-  <div class="wrap hero-inner">
-    <div>
-      <p class="eyebrow">VISHVPlus</p>
-      <h1>Software and services, made with care.</h1>
-      <p class="lead">We build focused Windows apps and run online services, designed to be fast, dependable and simple to use.</p>
-      <div class="btn-row">
-        <a class="btn btn-copper" href="#apps">Explore our products</a>
-        <a class="btn btn-ghost-light" href="support.html">Get support</a>
-      </div>
-      <div class="hero-facts"><span>2 Windows apps on the Microsoft Store</span><span>hostinwork.com</span><span>luvrluvr.com</span></div>
-    </div>
-    <img class="hero-mark" src="assets/brand/mark.svg" alt="" width="976" height="683" fetchpriority="high">
-  </div>
-</section>
-
-<section class="section" id="products">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Our products</h2>
-      <p>Apps you install on Windows, and websites you can use from anywhere.</p>
-    </div>
-    <h3 class="group-title" id="apps">Windows apps <small>on the Microsoft Store</small></h3>
-    <div class="cards">
-      {app_card("desclock", p)}
-      {app_card("visarypdf", p)}
-    </div>
-    <h3 class="group-title" id="websites">Websites <small>run by VISHVPlus</small></h3>
-    <div class="cards">
-      {site_card(SITES[0])}
-      {site_card(SITES[1])}
+<section class="intro">
+  <div class="wrap intro-inner">
+    <h1>Focused software that puts you first.</h1>
+    <div class="intro-side">
+      <p class="lead">VISHVPlus builds Windows apps and runs online services that are fast, private by default and simple to use.</p>
+      <div class="btn-row"><a class="btn btn-ink" href="#apps">See our apps</a><a class="text-link" href="support.html">Get support</a></div>
     </div>
   </div>
 </section>
 
-<section class="section section-alt">
+<section class="wrap" aria-label="Featured">
+  <a class="feature-banner" href="{vp['page']}">
+    <div class="fb-text">
+      <span class="kicker">New release</span>
+      <h2>VisaryPDF 2.5</h2>
+      <p>Batch processing, export to PowerPoint and web pages, form field detection, redaction and sanitizing, Bates numbering and a calmer reading-first layout.</p>
+      <span class="tile-cta">Read about the release</span>
+    </div>
+    <div class="fb-art" aria-hidden="true"><img src="{p}{vp['icon_lg']}" alt="" width="200" height="200" fetchpriority="high"></div>
+  </a>
+</section>
+
+<section class="section" id="apps">
   <div class="wrap">
-    <div class="section-head"><h2>How we build</h2><p>A few rules every VISHVPlus product follows.</p></div>
-    <div class="cards cards-3">
-      {principle("lock", "Private apps", "Our Windows apps have no telemetry, no ads and no account to create. Your files stay on your PC.")}
-      {principle("bolt", "Fast and light", "Quick to install, quick to start and easy on your computer, with nothing running that you didn't ask for.")}
-      {principle("chat", "Real support", "Each app has its own support page and privacy section, and every ticket is read.")}
+    <div class="section-head split"><h2>Windows apps</h2><p>Paid apps on the Microsoft Store. No accounts, no ads, no telemetry.</p></div>
+    <div class="tiles">
+      {product_tile(p, dc['page'], False, ("art-indigo", icon(dc)), "Desktop clock widget", "DesClock", dc['card'], "Explore DesClock")}
+      {product_tile(p, vp['page'], False, ("art-violet", icon(vp)), "PDF reader, editor &amp; converter", "VisaryPDF", vp['card'], "Explore VisaryPDF")}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="websites">
+  <div class="wrap">
+    <div class="section-head split"><h2>Websites</h2><p>Online services run by VISHVPlus, open in any browser.</p></div>
+    <div class="tiles">
+      {product_tile(p, SITES[0]['url'], True, ("art-navy", '<span class="mono-big">H</span>'), SITES[0]['kind'], "hostinwork.com", SITES[0]['text'], "Visit hostinwork.com")}
+      {product_tile(p, SITES[1]['url'], True, ("art-copper", '<span class="mono-big">L</span>'), SITES[1]['kind'], "luvrluvr.com", SITES[1]['text'], "Visit luvrluvr.com")}
+    </div>
+  </div>
+</section>
+
+<section class="section mission">
+  <div class="wrap mission-inner">
+    <p class="kicker">How we build</p>
+    <p class="statement">Software should do one job well, stay out of your way, and never treat your data as the product.</p>
+    <div class="pillars">
+      <div><h3>Private by default</h3><p>Our Windows apps have no telemetry, no ads and no account to create. Your files stay on your PC.</p></div>
+      <div><h3>Fast and light</h3><p>Quick to install, quick to start and easy on your computer, with nothing running that you didn't ask for.</p></div>
+      <div><h3>Real support</h3><p>Each app has its own support page and privacy section, and every ticket is read.</p></div>
     </div>
   </div>
 </section>
@@ -366,64 +342,78 @@ def build_app(key):
     p = "../"
     a, d = APPS[key], APP_PAGES[key]
     other = "visarypdf" if key == "desclock" else "desclock"
-    meta = "".join(f'<span class="chip">{m}</span>' for m in d["meta"])
-    feats = "\n".join(f'<article class="card feature"><span class="num">{i + 1:02d}</span><h3>{t}</h3><p>{x}</p></article>'
-                      for i, (t, x) in enumerate(d["features"]))
+    o = APPS[other]
+    meta = "".join(f'<li>{m}</li>' for m in d["meta"])
+    top, rest = d["features"][:3], d["features"][3:]
+    highlights = "\n".join(
+        f'<div class="hl-row"><span class="hl-num">{i + 1:02d}</span><div><h3>{t}</h3><p>{x}</p></div></div>'
+        for i, (t, x) in enumerate(top))
+    feats = "\n".join(f'<div class="feat"><h3>{t}</h3><p>{x}</p></div>' for t, x in rest)
     stats = "".join(f'<div class="stat"><b>{v}</b><span>{l}</span></div>' for v, l in d["stats"])
     reqs = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in d["reqs"])
-    note = f'<p class="note" style="margin-top:16px">{d["note"]}</p>' if d["note"] else ""
-    out = head(d["title"], d["desc"], p) + header("apps", p)
-    out += f"""<main id="main">
-<section class="hero">
-  <div class="wrap hero-inner">
-    <div>
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="{p}index.html">Home</a> / <a href="{p}index.html#apps">Apps</a> / {a['name']}</nav>
-      <div class="app-title"><img src="{p}{a['icon_lg']}" alt="" width="72" height="72" fetchpriority="high"><div><div class="name">{a['name']}</div><div class="kind">{a['kind']}</div></div></div>
-      <h1>{d['h1']}</h1>
-      <p class="lead">{d['lead']}</p>
-      <div class="btn-row">
-        {badge(a['store'], a['name'], lazy=False)}
-        <a class="btn btn-ghost-light" href="#features">See features</a>
-      </div>
-      <div class="chips meta">{meta}</div>
-    </div>
-    <div>{d['visual']}</div>
+    note = f'<p class="note">{d["note"]}</p>' if d["note"] else ""
+    out = head(d["title"], d["desc"], p) + header(key, p)
+    out += f"""<main id="main" class="app-page app-{key}">
+<section class="app-hero">
+  <div class="wrap">
+    <img class="app-hero-icon" src="{p}{a['icon_lg']}" alt="" width="128" height="128" fetchpriority="high">
+    <p class="app-hero-name">{a['name']} <span>&middot; {a['kind']}</span></p>
+    <h1>{d['h1']}</h1>
+    <p class="lead">{d['lead']}</p>
+    <div class="btn-row center">{badge(a['store'], a['name'], lazy=False)}<a class="text-link" href="#features">See all features</a></div>
+    <ul class="meta-line">{meta}</ul>
+  </div>
+  <div class="wrap"><div class="app-stage">{d['visual']}</div></div>
+</section>
+
+<section class="section">
+  <div class="wrap highlights">
+    <div class="section-head"><p class="kicker">Highlights</p><h2>Why people pick {a['name']}</h2></div>
+    <div>{highlights}</div>
   </div>
 </section>
 
-<section class="section" id="features">
+<section class="section section-alt" id="features">
   <div class="wrap">
-    <div class="section-head"><h2>What's inside</h2><p>Everything {a['name']} can do, at a glance.</p></div>
-    <div class="cards cards-3">
+    <div class="section-head split"><h2>Everything else it does</h2><p>The full feature list, without the fine print.</p></div>
+    <div class="feat-grid">
 {feats}
     </div>
+    <div class="stats">{stats}</div>
   </div>
 </section>
 
-<section class="section section-alt">
-  <div class="wrap">
-    <div class="stats">{stats}</div>
-    <div class="cards" style="margin-top:28px">
-      <article class="card"><h3>{d['release'][0]}</h3><p>{d['release'][1]}</p><div class="card-actions">{badge(a['store'], a['name'])}</div></article>
-      <article class="card"><h3>Requirements</h3><table class="spec">{reqs}</table>{note}</article>
-    </div>
-    <p class="note" style="margin-top:20px">Sold on the Microsoft Store under its standard license terms and our <a class="inline-link" href="{p}terms.html">Terms of Service</a>. Read how {a['name']} handles data in the <a class="inline-link" href="{p}privacy-policy.html#{a['name']}">privacy policy</a>.</p>
+<section class="section">
+  <div class="wrap two-col">
+    <div class="panel"><p class="kicker">What's new</p><h2>{d['release'][0]}</h2><p>{d['release'][1]}</p></div>
+    <div class="panel"><p class="kicker">Specs</p><h2>Requirements</h2><table class="spec">{reqs}</table>{note}</div>
+  </div>
+  <p class="wrap note fine">Sold on the Microsoft Store under its standard license terms and our <a class="inline-link" href="{p}terms.html">Terms of Service</a>. Read how {a['name']} handles data in the <a class="inline-link" href="{p}privacy-policy.html#{a['name']}">privacy policy</a>.</p>
+</section>
+
+<section class="section get">
+  <div class="wrap get-inner">
+    <img src="{p}{a['icon_lg']}" alt="" width="96" height="96" loading="lazy" decoding="async">
+    <h2>Get {a['name']} for Windows</h2>
+    <p>One purchase on the Microsoft Store. Updates included.</p>
+    {badge(a['store'], a['name'])}
+    <p class="get-help">Questions? <a class="inline-link" href="{p}support.html">Open a support ticket</a>.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><h2>More from VISHVPlus</h2></div>
-    <div class="cards cards-3">
-      {app_card(other, p)}
-      {site_card(SITES[0])}
-      {site_card(SITES[1])}
+    <div class="section-head split"><h2>More from VISHVPlus</h2><p>Other apps and websites we make.</p></div>
+    <div class="tiles tiles-3">
+      {product_tile(p, p + o['page'], False, ("art-indigo" if other == "desclock" else "art-violet", f'<img src="{p}{o["icon_lg"]}" alt="" width="120" height="120" loading="lazy" decoding="async">'), o['kind'], o['name'], o['card'], "Explore " + o['name'])}
+      {product_tile(p, SITES[0]['url'], True, ("art-navy", '<span class="mono-big">H</span>'), SITES[0]['kind'], "hostinwork.com", SITES[0]['text'], "Visit hostinwork.com")}
+      {product_tile(p, SITES[1]['url'], True, ("art-copper", '<span class="mono-big">L</span>'), SITES[1]['kind'], "luvrluvr.com", SITES[1]['text'], "Visit luvrluvr.com")}
     </div>
   </div>
 </section>
+</main>
 """
-    out += band(p, f"Questions about {a['name']}?", "Report a bug, ask a question or suggest a feature.", "support.html", "Open a ticket")
-    out += "</main>\n" + footer(p) + tail(p)
+    out += footer(p) + tail(p)
     (ROOT / a["page"]).write_text(out)
 
 
@@ -538,7 +528,7 @@ def build_support():
     {form}
   </div>
   <div class="faq">
-    <h2 style="font-size:24px;margin-bottom:16px">Frequently asked</h2>
+    <h2>Frequently asked</h2>
 {items}
   </div>
 </div></section>
