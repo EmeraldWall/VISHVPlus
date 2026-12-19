@@ -1,0 +1,39 @@
+<form class="support-form" id="support-form">
+      <div>
+        <label class="mono" for="app">Which app is this about?</label>
+        <select id="app" name="app">
+          <option value="DesClock">DesClock</option>
+          <option value="VisaryPDF">VisaryPDF</option>
+          <option value="General">General / Website</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="mono" for="category">Category</label>
+        <select id="category" name="category">
+          <option value="Bug report">Bug report</option>
+          <option value="Feature request">Feature request</option>
+          <option value="Question">Question</option>
+          <option value="Billing / Purchase issue">Billing / Purchase issue</option>
+          <option value="Privacy">Privacy question</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="mono" for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" placeholder="Short summary of your issue" required>
+      </div>
+
+      <div>
+        <label class="mono" for="name">Your name (optional, shown in the ticket)</label>
+        <input type="text" id="name" name="name" placeholder="Jane Doe">
+      </div>
+
+      <div>
+        <label class="mono" for="description">Details</label>
+        <textarea id="description" name="description" placeholder="Describe your issue, steps to reproduce, or your question in detail." required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-dark">Open Support Ticket</button>
+    </form>

@@ -1,0 +1,31 @@
+<script>
+const REPO = 'EmeraldWall/VISHVPlus';
+
+document.getElementById('support-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const app = document.getElementById('app').value;
+  const category = document.getElementById('category').value;
+  const subject = document.getElementById('subject').value.trim();
+  const name = document.getElementById('name').value.trim();
+  const description = document.getElementById('description').value.trim();
+
+  const title = `[${app}] [${category}] ${subject}`;
+
+  const bodyLines = [
+    `**App:** ${app}`,
+    `**Category:** ${category}`,
+    name ? `**Reported by:** ${name}` : null,
+    '',
+    '**Details:**',
+    description
+  ].filter(line => line !== null);
+
+  const body = bodyLines.join('\n');
+  const labels = 'support';
+
+  const url = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=${encodeURIComponent(labels)}`;
+
+  window.open(url, '_blank', 'noopener');
+});
+</script>
