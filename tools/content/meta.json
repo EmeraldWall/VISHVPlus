@@ -1,0 +1,26 @@
+{
+ "privacy_updated": "Last updated: December 19, 2026",
+ "terms_updated": "Last updated: December 19, 2026",
+ "faqs": [
+  [
+   "Where can I download your apps?",
+   "All VISHVPlus apps are distributed exclusively through the Microsoft Store. See the <a href=\"index.html#apps\" style=\"text-decoration:underline;text-underline-offset:3px\">Apps</a> page for links."
+  ],
+  [
+   "I was charged for an app — where do refunds come from?",
+   "Purchases and refunds for Microsoft Store apps are handled by Microsoft, not VISHVPlus directly. Request a refund via your <a href=\"https://account.microsoft.com/billing/orders\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline;text-underline-offset:3px\">Microsoft order history</a>. We're happy to help with anything else via a support ticket above."
+  ],
+  [
+   "Do I need an account to get support?",
+   "Tickets are filed through our issue tracker, which asks you to sign in with a free account before sending. That lets you follow your ticket and get notified when we reply."
+  ],
+  [
+   "Where is your Privacy Policy?",
+   "See our <a href=\"privacy-policy.html\" style=\"text-decoration:underline;text-underline-offset:3px\">Privacy Policy</a> page, which covers DesClock, VisaryPDF and all VISHVPlus apps."
+  ],
+  [
+   "Do the apps come with a warranty?",
+   "No. Our apps are provided as is, without warranty, under the license on their Microsoft Store listing and our <a href=\"terms.html\" style=\"text-decoration:underline;text-underline-offset:3px\">Terms of Service</a>. Consumer rights you have under local law are not affected."
+  ]
+ ]
+}

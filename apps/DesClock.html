@@ -3,252 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>document.documentElement.classList.add('js');</script>
 <title>DesClock — VISHVPlus</title>
-<meta name="description" content="DesClock is a lightweight, customizable digital or analog desktop clock widget for Windows, with four analog faces, saved looks and multi-monitor snapping. No telemetry, no ads. Available on the Microsoft Store.">
+<meta name="description" content="DesClock is a lightweight, customizable digital or analog desktop clock widget for Windows, with four analog faces, saved looks and multi-monitor snapping. No telemetry, no ads.">
+<meta name="theme-color" content="#1d253f">
+<meta property="og:title" content="DesClock — VISHVPlus">
+<meta property="og:description" content="DesClock is a lightweight, customizable digital or analog desktop clock widget for Windows, with four analog faces, saved looks and multi-monitor snapping. No telemetry, no ads.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.min.css?v=ed2398d7">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/pt-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/pt-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.min.css?v=cbe00d32">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
-<header class="nav">
-  <div class="nav-inner">
-    <a class="nav-brand" href="../index.html"><img width="447" height="160" decoding="async" src="../assets/logo-mark.webp" alt="VISHVPlus"></a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="../index.html">Home</a>
-      <a href="../index.html#lineup">Apps</a>
-      <a href="../apps/DesClock.html" class="is-active">DesClock</a>
-      <a href="../apps/VisaryPDF.html">VisaryPDF</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="VISHVPlus home"><img src="../assets/brand/wordmark.svg" alt="VISHVPlus" width="877" height="169"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#apps" aria-current="page">Apps</a>
+      <a href="../index.html#websites">Websites</a>
       <a href="../support.html">Support</a>
       <a href="../privacy-policy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
     </nav>
-    <a class="nav-cta" href="../index.html#lineup">Get the apps</a>
+    <a class="btn btn-navy btn-sm" href="../index.html#apps">Get the apps</a>
   </div>
 </header>
-<main class="frame">
-
-<section class="section" id="top" data-rail="DesClock">
-  <div class="label-row mono"><span>01 / DesClock</span><span>Available now &middot; Microsoft Store</span></div>
-  <div class="pad stack">
-    <div class="app-tag"><img width="256" height="256" decoding="async" src="../assets/desclock-icon.webp" alt=""><span class="num-tag clock">01</span><span class="name">Des<span class="t-clock">Clock</span></span></div>
-    <h1 class="h-hero" style="max-width:820px">A desktop clock that <span class="t-clock">stays out</span> of your way.</h1>
-    <p class="lead">DesClock sits quietly on your desktop: a digital or analog face in four styles, styled exactly how you like, at any size. It hides during full-screen games, never touches the network, and stays out of your taskbar.</p>
-    <div class="btn-row">
-      <a class="badge-link" href="https://apps.microsoft.com/detail/9N9BN0W920H2?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener"><img loading="lazy" decoding="async" width="150" height="42" src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get DesClock from Microsoft"></a>
-      <a class="btn btn-line" href="../support.html">Support</a>
-      <a class="btn btn-line" href="../privacy-policy.html#DesClock">Privacy</a>
-    </div>
-    <p class="mono" style="color:var(--muted)">Microsoft Store &middot; Windows 10 (1809+) &amp; 11</p>
-    <p class="mono" style="color:var(--faint);margin-top:6px">No network access &middot; No ads &middot; No AI</p>
-  </div>
-  <div class="showcase">
-    <div class="showcase-visual"><div class="mock wallpaper"><div class="widget-analog" style="left:6%;top:9%;"><svg class="clock-svg" viewBox="0 0 200 200" aria-hidden="true"><circle class="dial" cx="100" cy="100" r="96"></circle><line class="tick major" x1="100.0" y1="10.0" x2="100.0" y2="22.0"></line><line class="tick" x1="145.0" y1="22.1" x2="141.5" y2="28.1"></line><line class="tick" x1="177.9" y1="55.0" x2="171.9" y2="58.5"></line><line class="tick major" x1="190.0" y1="100.0" x2="178.0" y2="100.0"></line><line class="tick" x1="177.9" y1="145.0" x2="171.9" y2="141.5"></line><line class="tick" x1="145.0" y1="177.9" x2="141.5" y2="171.9"></line><line class="tick major" x1="100.0" y1="190.0" x2="100.0" y2="178.0"></line><line class="tick" x1="55.0" y1="177.9" x2="58.5" y2="171.9"></line><line class="tick" x1="22.1" y1="145.0" x2="28.1" y2="141.5"></line><line class="tick major" x1="10.0" y1="100.0" x2="22.0" y2="100.0"></line><line class="tick" x1="22.1" y1="55.0" x2="28.1" y2="58.5"></line><line class="tick" x1="55.0" y1="22.1" x2="58.5" y2="28.1"></line><text class="num" x="100" y="36">12</text><text class="num" x="164" y="100">3</text><text class="num" x="100" y="164">6</text><text class="num" x="36" y="100">9</text><line class="hand hand-hour" data-clock="hour" x1="100" y1="100" x2="100" y2="58"></line><line class="hand hand-minute" data-clock="minute" x1="100" y1="100" x2="100" y2="34"></line><line class="hand hand-second" data-clock="second" x1="100" y1="112" x2="100" y2="26"></line><circle class="pivot" cx="100" cy="100" r="4.5"></circle></svg></div><div class="widget-digital" style="right:6%;top:9%;text-align:right;"><div class="t" data-clock="time">12:00</div><div class="d" data-clock="date">Today</div></div><div class="taskbar"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
-    <div class="caption-row mono"><span>Illustration &middot; DesClock on a Windows desktop</span><span>Showing your local time</span></div>
-  </div>
-</section>
-
-<section class="section" id="highlights" data-rail="Highlights">
-  <div class="label-row mono"><span>02 / Highlights</span><span>What you get</span></div>
-  <div class="pad stack reveal"><h2 class="h-xl">What's <span class="serif">inside.</span></h2></div>
-  <div class="grid g-3" style="border-top:1px solid var(--hair)">
-    <div class="cell reveal" style="--rd:0.00s">
-  <div class="cell-head mono"><span></span><span>01</span></div>
-  <h3>Digital or analog</h3>
-  <p>Switch faces any time. Analog comes in four styles: Classic, Minimal, Roman and Modern.</p>
-</div>
-    <div class="cell reveal" style="--rd:0.05s">
-  <div class="cell-head mono"><span></span><span>02</span></div>
-  <h3>Any size</h3>
-  <p>From 50% to 300%, set in Settings or by holding Ctrl and scrolling over the clock.</p>
-</div>
-    <div class="cell reveal" style="--rd:0.10s">
-  <div class="cell-head mono"><span></span><span>03</span></div>
-  <h3>Your time, your format</h3>
-  <p>12-hour or 24-hour time (with a matching 24-hour dial), seconds on or off, and any date format you like.</p>
-</div>
-    <div class="cell reveal" style="--rd:0.00s">
-  <div class="cell-head mono"><span></span><span>04</span></div>
-  <h3>Type that fits</h3>
-  <p>Pick the font, size, weight and color for the time and date separately, with an optional outline around digital text.</p>
-</div>
-    <div class="cell reveal" style="--rd:0.05s">
-  <div class="cell-head mono"><span></span><span>05</span></div>
-  <h3>Color every part</h3>
-  <p>Hour, minute and second hands, the numbers, the dial, and the face's fill color and opacity.</p>
-</div>
-    <div class="cell reveal" style="--rd:0.10s">
-  <div class="cell-head mono"><span></span><span>06</span></div>
-  <h3>Shadow and opacity</h3>
-  <p>A drop shadow with its own strength, softness, distance and color, so the clock reads on any wallpaper.</p>
-</div>
-    <div class="cell reveal" style="--rd:0.00s">
-  <div class="cell-head mono"><span></span><span>07</span></div>
-  <h3>Saved looks</h3>
-  <p>Keep your favorite styles and switch between them in one click.</p>
-</div>
-    <div class="cell reveal" style="--rd:0.05s">
-  <div class="cell-head mono"><span></span><span>08</span></div>
-  <h3>Snap, on any monitor</h3>
-  <p>Drag it anywhere, or snap it to any of 9 positions on whichever monitor you choose.</p>
-</div>
-    <div class="cell reveal" style="--rd:0.10s">
-  <div class="cell-head mono"><span></span><span>09</span></div>
-  <h3>Lock or click-through</h3>
-  <p>Pin it in place, or let clicks pass straight through to whatever is underneath.</p>
-</div>
-    <div class="cell reveal" style="--rd:0.00s">
-  <div class="cell-head mono"><span></span><span>10</span></div>
-  <h3>Out of the way in games</h3>
-  <p>Hides itself during full-screen apps and games, then fades back in afterwards.</p>
-</div>
-    <div class="cell reveal" style="--rd:0.05s">
-  <div class="cell-head mono"><span></span><span>11</span></div>
-  <h3>Respects your system</h3>
-  <p>Light, dark or match-Windows theme, with an accent-colored Settings window.</p>
-</div>
-    <div class="cell reveal" style="--rd:0.10s">
-  <div class="cell-head mono"><span></span><span>12</span></div>
-  <h3>Always there</h3>
-  <p>Always-on-top and start-with-Windows toggles, and it remembers its position across shutdowns.</p>
-</div>
-  </div>
-</section>
-
-<section class="section" id="detail" data-rail="In detail">
-  <div class="label-row mono"><span>03 / In detail</span><span>Illustrations of real features</span></div>
-  <div class="grid g-2">
-    
-    <div class="reveal">
-      <div class="card-top mono"><span>Live preview</span><span>01</span></div>
-      <div class="demo" style="border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)">
-        <svg class="clock-svg" viewBox="0 0 200 200" aria-hidden="true"><circle class="dial" cx="100" cy="100" r="96"></circle><line class="tick major" x1="100.0" y1="10.0" x2="100.0" y2="22.0"></line><line class="tick" x1="145.0" y1="22.1" x2="141.5" y2="28.1"></line><line class="tick" x1="177.9" y1="55.0" x2="171.9" y2="58.5"></line><line class="tick major" x1="190.0" y1="100.0" x2="178.0" y2="100.0"></line><line class="tick" x1="177.9" y1="145.0" x2="171.9" y2="141.5"></line><line class="tick" x1="145.0" y1="177.9" x2="141.5" y2="171.9"></line><line class="tick major" x1="100.0" y1="190.0" x2="100.0" y2="178.0"></line><line class="tick" x1="55.0" y1="177.9" x2="58.5" y2="171.9"></line><line class="tick" x1="22.1" y1="145.0" x2="28.1" y2="141.5"></line><line class="tick major" x1="10.0" y1="100.0" x2="22.0" y2="100.0"></line><line class="tick" x1="22.1" y1="55.0" x2="28.1" y2="58.5"></line><line class="tick" x1="55.0" y1="22.1" x2="58.5" y2="28.1"></line><text class="num" x="100" y="36">12</text><text class="num" x="164" y="100">3</text><text class="num" x="100" y="164">6</text><text class="num" x="36" y="100">9</text><line class="hand hand-hour" data-clock="hour" x1="100" y1="100" x2="100" y2="58"></line><line class="hand hand-minute" data-clock="minute" x1="100" y1="100" x2="100" y2="34"></line><line class="hand hand-second" data-clock="second" x1="100" y1="112" x2="100" y2="26"></line><circle class="pivot" cx="100" cy="100" r="4.5"></circle></svg>
-        <div><div class="t" data-clock="time" data-seconds>12:00:00</div><div class="d mono" data-clock="date">Today</div></div>
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#apps">Apps</a> / DesClock</nav>
+      <div class="app-title"><img src="../assets/desclock-icon-512.webp" alt="" width="72" height="72" fetchpriority="high"><div><div class="name">DesClock</div><div class="kind">Desktop clock widget</div></div></div>
+      <h1>A desktop clock that stays out of your way.</h1>
+      <p class="lead">DesClock sits quietly on your desktop: a digital or analog face in four styles, styled exactly how you like, at any size. It hides during full-screen games, never touches the network, and stays out of your taskbar.</p>
+      <div class="btn-row">
+        <a class="badge-link" href="https://apps.microsoft.com/detail/9N9BN0W920H2?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get DesClock from Microsoft" width="150" height="46" decoding="async"></a>
+        <a class="btn btn-ghost-light" href="#features">See features</a>
       </div>
-      <div class="cell"><h3>Ticking right now</h3><p>A live preview of DesClock's two faces, built for this page from your local time. The real app runs on your desktop, not in a browser.</p></div>
+      <div class="chips meta"><span class="chip">Windows 10 (1809+) &amp; 11</span><span class="chip">No network access</span><span class="chip">No ads</span><span class="chip">No AI</span></div>
     </div>
-    <div class="reveal" style="--rd:.08s">
-  <div class="card-top mono"><span>Placement</span><span>02</span></div>
-  <div class="card-visual" style="aspect-ratio:16 / 10"><div class="mock wallpaper night"><div class="snap-grid"><b></b><b></b><b class="on"></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="widget-digital sm" style="right:8%;top:22%;text-align:right;opacity:.92;"><div class="t" data-clock="time">12:00</div></div><div class="taskbar"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
-  <div class="cell"><h3>Snap to 9 positions</h3><p>Corners, edges or center, on whichever monitor you choose. Lock it there, or make it click-through.</p></div>
-</div>
-    <div class="reveal" style="--rd:0s">
-  <div class="card-top mono"><span>Style</span><span>03</span></div>
-  <div class="card-visual" style="aspect-ratio:16 / 10"><div class="mock custom-panel"><div><span class="mono" style="color:var(--muted)">Clock color</span><div class="swatches"><i style="background:#ffffff"></i><i class="on" style="background:#2d63e8"></i><i style="background:#e0632c"></i><i style="background:#1f7a46"></i><i style="background:#151515"></i></div><span class="mono" style="color:var(--muted)">Opacity</span><div class="slider" style="--v:78%"></div></div><div><span class="mono" style="color:var(--muted)">Time &amp; date fonts</span><div class="font-sample" style="font-family:var(--sans)">10:42</div><div class="font-sample" style="font-family:var(--serif);font-style:italic;font-weight:400">10:42</div><div class="font-sample" style="font-family:var(--mono);font-weight:500">10:42</div></div></div></div>
-  <div class="cell"><h3>Your colors, your fonts, your looks</h3><p>Separate fonts and colors for time and date, outline, opacity and shadow. Save a look and switch back in one click.</p></div>
-</div>
-    <div class="reveal" style="--rd:.08s">
-  <div class="card-top mono"><span>Theme</span><span>04</span></div>
-  <div class="card-visual" style="aspect-ratio:16 / 10"><div class="mock wallpaper night"><div class="widget-digital sm" style="right:6%;top:9%;text-align:right;"><div class="t" data-clock="time">12:00</div><div class="d" data-clock="date">Today</div></div><div class="taskbar"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
-  <div class="cell"><h3>Follows Windows</h3><p>Light, dark or match Windows, picked up live with no restart.</p></div>
-</div>
-
+    <div><div class="clock-card" aria-label="Live preview of the time"><svg class="clock-svg" viewBox="0 0 200 200" aria-hidden="true"><circle class="dial" cx="100" cy="100" r="94"/><line class="tick" x1="100.0" y1="16.0" x2="100.0" y2="30.0"/><line class="tick" x1="142.0" y1="27.3" x2="138.0" y2="34.2"/><line class="tick" x1="172.7" y1="58.0" x2="165.8" y2="62.0"/><line class="tick" x1="184.0" y1="100.0" x2="170.0" y2="100.0"/><line class="tick" x1="172.7" y1="142.0" x2="165.8" y2="138.0"/><line class="tick" x1="142.0" y1="172.7" x2="138.0" y2="165.8"/><line class="tick" x1="100.0" y1="184.0" x2="100.0" y2="170.0"/><line class="tick" x1="58.0" y1="172.7" x2="62.0" y2="165.8"/><line class="tick" x1="27.3" y1="142.0" x2="34.2" y2="138.0"/><line class="tick" x1="16.0" y1="100.0" x2="30.0" y2="100.0"/><line class="tick" x1="27.3" y1="58.0" x2="34.2" y2="62.0"/><line class="tick" x1="58.0" y1="27.3" x2="62.0" y2="34.2"/><line class="hand hand-hour" data-clock="hour" x1="100" y1="100" x2="100" y2="58"/><line class="hand hand-minute" data-clock="minute" x1="100" y1="100" x2="100" y2="34"/><line class="hand hand-second" data-clock="second" x1="100" y1="112" x2="100" y2="28"/><circle class="pivot" cx="100" cy="100" r="9"/></svg><div class="clock-time" data-clock="time">12:00</div><div class="clock-date" data-clock="date">Today</div></div></div>
   </div>
 </section>
 
-<section class="section" id="numbers" data-rail="Numbers">
-  <div class="label-row mono"><span>04 / By the numbers</span><span>Light by design</span></div>
-  <div class="grid g-4">
-    <div class="cell reveal"><span class="stat-num" data-count="4" data-decimals="0" data-suffix="">4</span><p>Analog clock faces</p></div>
-    <div class="cell reveal"><span class="stat-num" data-count="300" data-decimals="0" data-suffix="%">300%</span><p>Largest clock size</p></div>
-    <div class="cell reveal"><span class="stat-num" data-count="9" data-decimals="0" data-suffix="">9</span><p>Snap positions, any monitor</p></div>
-    <div class="cell reveal"><span class="stat-num" data-count="0" data-decimals="0" data-suffix="">0</span><p>Network requests</p></div>
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="section-head"><h2>What's inside</h2><p>Everything DesClock can do, at a glance.</p></div>
+    <div class="cards cards-3">
+<article class="card feature"><span class="num">01</span><h3>Digital or analog</h3><p>Switch faces any time. Analog comes in four styles: Classic, Minimal, Roman and Modern.</p></article>
+<article class="card feature"><span class="num">02</span><h3>Any size</h3><p>From 50% to 300%, set in Settings or by holding Ctrl and scrolling over the clock.</p></article>
+<article class="card feature"><span class="num">03</span><h3>Your time, your format</h3><p>12-hour or 24-hour time (with a matching 24-hour dial), seconds on or off, and any date format you like.</p></article>
+<article class="card feature"><span class="num">04</span><h3>Type that fits</h3><p>Pick the font, size, weight and color for the time and date separately, with an optional outline around digital text.</p></article>
+<article class="card feature"><span class="num">05</span><h3>Color every part</h3><p>Hour, minute and second hands, the numbers, the dial, and the face's fill color and opacity.</p></article>
+<article class="card feature"><span class="num">06</span><h3>Shadow and opacity</h3><p>A drop shadow with its own strength, softness, distance and color, so the clock reads on any wallpaper.</p></article>
+<article class="card feature"><span class="num">07</span><h3>Saved looks</h3><p>Keep your favorite styles and switch between them in one click.</p></article>
+<article class="card feature"><span class="num">08</span><h3>Snap, on any monitor</h3><p>Drag it anywhere, or snap it to any of 9 positions on whichever monitor you choose.</p></article>
+<article class="card feature"><span class="num">09</span><h3>Lock or click-through</h3><p>Pin it in place, or let clicks pass straight through to whatever is underneath.</p></article>
+<article class="card feature"><span class="num">10</span><h3>Out of the way in games</h3><p>Hides itself during full-screen apps and games, then fades back in afterwards.</p></article>
+<article class="card feature"><span class="num">11</span><h3>Respects your system</h3><p>Light, dark or match-Windows theme, with an accent-colored Settings window.</p></article>
+<article class="card feature"><span class="num">12</span><h3>Always there</h3><p>Always-on-top and start-with-Windows toggles, and it remembers its position across shutdowns.</p></article>
+    </div>
   </div>
 </section>
 
-<section class="section" id="get" data-rail="Get it">
-  <div class="label-row mono"><span>05 / Get DesClock</span><span>Microsoft Store</span></div>
-  <div class="grid g-3">
-    <div class="cell get-panel reveal">
-      <span class="mono" style="color:var(--faint)">Microsoft Store</span>
-      <h3 class="h-lg" style="font-size:26px">Install in <span class="serif">seconds.</span></h3>
-      <p>Signed and delivered by the Microsoft Store, with automatic updates.</p>
-      <a class="badge-link" href="https://apps.microsoft.com/detail/9N9BN0W920H2?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener"><img loading="lazy" decoding="async" width="150" height="42" src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get DesClock from Microsoft"></a>
-      <a class="arrow-link" href="https://apps.microsoft.com/detail/9N9BN0W920H2?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener">View the Store listing &nearr;</a>
-      <p class="note">Licensed under the Microsoft Store's standard license terms and our <a href="../terms.html" style="text-decoration:underline;text-underline-offset:3px">Terms of Service</a>. Provided as is, without warranty.</p>
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="stats"><div class="stat"><b>4</b><span>Analog clock faces</span></div><div class="stat"><b>300%</b><span>Largest clock size</span></div><div class="stat"><b>9</b><span>Snap positions, any monitor</span></div><div class="stat"><b>0</b><span>Network requests</span></div></div>
+    <div class="cards" style="margin-top:28px">
+      <article class="card"><h3>Latest update</h3><p>Four analog faces, a clock size option, seconds, saved looks, per-part analog colors, outline and shadow controls, monitor choice, lock and click-through, hiding during full-screen apps, and a position that survives restarts.</p><div class="card-actions"><a class="badge-link" href="https://apps.microsoft.com/detail/9N9BN0W920H2?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get DesClock from Microsoft" width="150" height="46" loading="lazy" decoding="async"></a></div></article>
+      <article class="card"><h3>Requirements</h3><table class="spec"><tr><th>OS</th><td>Windows 10 1809 or later, Windows 11</td></tr><tr><th>Device</th><td>PC</td></tr><tr><th>Network</th><td>None needed</td></tr><tr><th>Language</th><td>English (United States)</td></tr></table></article>
     </div>
-    <div class="cell get-panel reveal" style="--rd:.05s">
-      <span class="mono" style="color:var(--faint)">Release</span>
-      <h3 class="h-lg" style="font-size:26px">Latest update</h3>
-      <p>Four analog faces, a clock size option, seconds, saved looks, per-part analog colors, outline and shadow controls, monitor choice, lock and click-through, hiding during full-screen apps, and a position that survives restarts.</p>
-    </div>
-    <div class="cell get-panel reveal" style="--rd:.1s">
-      <span class="mono" style="color:var(--faint)">Requirements</span>
-      <div class="spec-list"><div><span class="k">OS</span><span>Windows 10 1809 or later, Windows 11</span></div><div><span class="k">Device</span><span>PC</span></div><div><span class="k">Network</span><span>None needed</span></div><div><span class="k">Language</span><span>English (United States)</span></div></div>
-    </div>
+    <p class="note" style="margin-top:20px">Sold on the Microsoft Store under its standard license terms and our <a class="inline-link" href="../terms.html">Terms of Service</a>. Read how DesClock handles data in the <a class="inline-link" href="../privacy-policy.html#DesClock">privacy policy</a>.</p>
   </div>
-  
 </section>
 
-<section class="section" id="family" data-rail="Family">
-  <div class="label-row mono"><span>06 / The family</span><span>More VISHVPlus apps</span></div>
-  <div class="pad stack reveal"><h2 class="h-xl">More from the <span class="serif">family.</span></h2></div>
-  <div class="grid g-3 lineup" style="border-top:1px solid var(--hair)">
-    <article class="card reveal" style="--rd:0s">
-  <div class="card-top mono"><span class="num-tag pdf">02</span><span>PDF reader &amp; editor</span></div>
-  <div class="card-visual" style="aspect-ratio:16 / 10"><div class="mock" style="background:#d9d5cc"><div class="win"><div class="win-bar"><span class="menu"></span><span class="win-tab on">Lease agreement.pdf</span><span class="win-tab">Invoice-0921.pdf</span><span class="win-tab">Scan 14.pdf</span><span class="win-dots"><i></i><i></i><i></i></span></div><div class="win-body"><div class="thumbs"><i></i><i class="on"></i><i></i><i></i></div><div class="stage"><div class="page"><span class="title"></span><i></i><i></i><i class="short"></i><i></i><i class="hl"></i><i></i><i class="short"></i><i></i><i></i><i class="short"></i></div><div class="toolrail"><i></i><i></i><i></i><i></i><i></i></div><span class="pager">2 / 12 &middot; 100%</span></div></div></div></div></div>
-  <div class="card-body">
-    <div class="card-icon"><img loading="lazy" width="256" height="256" decoding="async" src="../assets/visarypdf-icon.webp" alt=""></div>
-    <h3 class="app-name">Visary<span class="t-pdf">PDF</span></h3>
-    <p>Read, edit, sign, redact and convert PDFs, batch-process whole folders, and make scans searchable with on-device OCR.</p>
-    <div class="chips"><span class="chip chip-ok">Available now</span><span class="chip">Microsoft Store</span><span class="chip">Windows 10 &middot; 11</span><span class="chip">x64 &middot; x86 &middot; ARM64</span></div>
-    <a class="arrow-link" href="../apps/VisaryPDF.html">Explore VisaryPDF &nearr;</a>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>More from VISHVPlus</h2></div>
+    <div class="cards cards-3">
+      <article class="card">
+  <div class="card-top">
+    <img class="app-icon" src="../assets/visarypdf-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+    <div><h3>VisaryPDF</h3><div class="kind">PDF reader, editor &amp; converter</div></div>
+  </div>
+  <p>Read, edit, sign, redact and convert PDFs, batch-process whole folders, and make scans searchable with on-device OCR.</p>
+  <div class="chips"><span class="chip chip-ok">Available now</span><span class="chip">Microsoft Store</span><span class="chip">Windows 10 &amp; 11</span><span class="chip">x64 &middot; x86 &middot; ARM64</span></div>
+  <div class="card-actions">
+    <a class="btn btn-navy btn-sm" href="../apps/VisaryPDF.html">Learn more<span class="sr-only"> about VisaryPDF</span></a>
+    <a class="text-link ext" href="https://apps.microsoft.com/detail/9P708BJJZGDN" target="_blank" rel="noopener">Microsoft Store</a>
   </div>
 </article>
-    <div class="next-cell reveal" style="--rd:.16s">
-  <span class="mono" style="color:var(--faint)">Next up</span>
-  <h3 class="h-lg" style="font-size:26px">More apps <span class="serif">on the way.</span></h3>
-  <p class="note">New VISHVPlus apps follow the same rules: private by default, light on your PC, and nothing you didn't ask for.</p>
-  <p class="note">Have an idea for what we should build next? Tell us through a support ticket.</p>
-  <div style="margin-top:auto"><a class="btn btn-dark" href="../support.html">Suggest an app</a></div>
-</div>
-    <div class="cell reveal" style="--rd:.2s">
-      <span class="mono" style="color:var(--faint)">Privacy</span>
-      <h3>Same rules for every app</h3>
-      <p>No telemetry, no ads, and your files stay on your PC. Each app's exact data practices are in its own section of the privacy policy.</p>
-      <a class="arrow-link" style="margin-top:auto" href="../privacy-policy.html">Read the privacy policy &nearr;</a>
+      <article class="card">
+  <div class="card-top">
+    <span class="monogram" aria-hidden="true">H</span>
+    <div><h3>hostinwork</h3><div class="kind">Web hosting &amp; domains</div></div>
+  </div>
+  <p>Affordable, fast and secure hosting for your website: shared, WordPress, VPS and dedicated plans, plus domains and installers for more than 40 web apps.</p>
+  <div class="chips"><span class="chip">Web hosting</span><span class="chip">Domains</span><span class="chip">WordPress</span></div>
+  <div class="card-actions">
+    <a class="btn btn-outline btn-sm" href="https://hostinwork.com/" target="_blank" rel="noopener">Visit hostinwork.com &#8599;</a>
+  </div>
+</article>
+      <article class="card">
+  <div class="card-top">
+    <span class="monogram copper" aria-hidden="true">L</span>
+    <div><h3>luvrluvr</h3><div class="kind">Online dating</div></div>
+  </div>
+  <p>A personalized online dating experience, designed to move offline once you are ready. The luvrluvr app is on its way.</p>
+  <div class="chips"><span class="chip">Online dating</span><span class="chip">App coming soon</span></div>
+  <div class="card-actions">
+    <a class="btn btn-outline btn-sm" href="https://www.luvrluvr.com/" target="_blank" rel="noopener">Visit luvrluvr.com &#8599;</a>
+  </div>
+</article>
     </div>
   </div>
 </section>
-
-<section class="section cta" data-rail="Feedback">
-  <span class="mono">Bugs &middot; Questions &middot; Ideas</span>
-  <h2 class="h-xl">Help shape <span class="serif">DesClock.</span></h2>
-  <p class="lead">Found a bug or missing a feature? Open a support ticket and tell us what would make DesClock better.</p>
-  <div class="btn-row"><a class="btn btn-dark" href="../support.html">Open a ticket</a></div>
-</section>
-
+<section class="section band-wrap"><div class="wrap">
+  <div class="band">
+    <div><h2>Questions about DesClock?</h2><p>Report a bug, ask a question or suggest a feature.</p></div>
+    <a class="btn btn-copper" href="../support.html">Open a ticket</a>
+  </div>
+</div></section>
 </main>
 <footer class="footer">
-  <div class="footer-grid">
+  <div class="wrap footer-grid">
     <div class="footer-brand">
-      <img loading="lazy" width="447" height="160" decoding="async" src="../assets/logo-mark.webp" alt="VISHVPlus">
-      <p>Focused Windows apps on the Microsoft Store. Private by default, light by design.</p>
+      <img src="../assets/brand/wordmark-white.svg" alt="VISHVPlus" width="888" height="178">
+      <p>Focused Windows apps and online services, built to be fast, dependable and simple to use.</p>
     </div>
-    <div class="footer-col">
-      <h2 class="mono">Apps</h2>
+    <div>
+      <h2>Apps</h2>
       <a href="../apps/DesClock.html">DesClock</a>
       <a href="../apps/VisaryPDF.html">VisaryPDF</a>
-      <a href="../index.html#lineup">All apps</a>
     </div>
-    <div class="footer-col">
-      <h2 class="mono">Microsoft Store</h2>
-      <a href="https://apps.microsoft.com/detail/9N9BN0W920H2?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener">DesClock</a>
-      <a href="https://apps.microsoft.com/detail/9P708BJJZGDN" target="_blank" rel="noopener">VisaryPDF</a>
+    <div>
+      <h2>Websites</h2>
+      <a href="https://hostinwork.com/" target="_blank" rel="noopener">hostinwork.com</a>
+      <a href="https://www.luvrluvr.com/" target="_blank" rel="noopener">luvrluvr.com</a>
     </div>
-    <div class="footer-col">
-      <h2 class="mono">Resources</h2>
+    <div>
+      <h2>Company</h2>
       <a href="../support.html">Support</a>
       <a href="../privacy-policy.html">Privacy Policy</a>
       <a href="../terms.html">Terms of Service</a>
     </div>
   </div>
-  <div class="footer-bottom mono">
+  <div class="wrap footer-bottom">
     <span>&copy; <span data-year>2026</span> VISHVPlus</span>
-    <span>Made for Windows</span>
+    <span>Made for Windows and the web.</span>
   </div>
 </footer>
-<script src="../assets/main.min.js?v=ed2398d7" defer></script>
+<script src="../assets/main.min.js?v=cbe00d32" defer></script>
 </body>
 </html>
