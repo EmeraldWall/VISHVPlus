@@ -22,18 +22,22 @@
 
       <div>
         <label class="mono" for="subject">Subject</label>
-        <input type="text" id="subject" name="subject" placeholder="Short summary of your issue" required>
+        <input type="text" id="subject" name="subject" maxlength="120" placeholder="Short summary of your issue" required>
       </div>
 
       <div>
         <label class="mono" for="name">Your name (optional, shown in the ticket)</label>
-        <input type="text" id="name" name="name" placeholder="Jane Doe">
+        <input type="text" id="name" name="name" maxlength="60" placeholder="Jane Doe">
       </div>
 
       <div>
         <label class="mono" for="description">Details</label>
-        <textarea id="description" name="description" placeholder="Describe your issue, steps to reproduce, or your question in detail." required></textarea>
+        <textarea id="description" name="description" minlength="10" maxlength="4000" aria-describedby="public-note" placeholder="Describe your issue, steps to reproduce, or your question in detail." required></textarea>
       </div>
+
+      <p class="note" id="public-note">Tickets are public. Please don't include passwords, payment details, order numbers or private documents.</p>
+      <noscript><p class="form-error">This form needs JavaScript. Please turn it on to open a ticket.</p></noscript>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
 
       <button type="submit" class="btn btn-dark">Open Support Ticket</button>
     </form>

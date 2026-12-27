@@ -18,6 +18,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "tools" / "content"
 META = json.loads((CONTENT / "meta.json").read_text())
 
+# Public address of the site. Change this one line if the site moves, then rebuild.
+SITE_URL = "https://emeraldwall.github.io/VISHVPlus/"
+
 DC_STORE = "https://apps.microsoft.com/detail/9N9BN0W920H2?hl=en-us&gl=IN&ocid=pdpshare"
 VP_STORE = "https://apps.microsoft.com/detail/9P708BJJZGDN"
 HW_URL = "https://hostinwork.com/"
@@ -52,7 +55,11 @@ VERSION = "dev"
 
 # ---------------------------------------------------------------- page chrome
 
-def head(title, desc, p):
+def head(title, desc, p, path, og="og-home.png", og_alt="VISHVPlus: focused software that puts you first"):
+    """path is the page's address below SITE_URL; None means "do not index" (the 404 page)."""
+    url = SITE_URL + (path or "")
+    where = '<meta name="robots" content="noindex">' if path is None else f'''<link rel="canonical" href="{url}">
+<meta property="og:url" content="{url}">'''
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -61,9 +68,18 @@ def head(title, desc, p):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#1d253f">
+{where}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VISHVPlus">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
+<meta property="og:image" content="{SITE_URL}assets/social/{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{og_alt}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{p}assets/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="{p}assets/apple-touch-icon.png">
 <link rel="preload" href="{p}assets/fonts/pt-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{p}assets/fonts/pt-sans-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -76,8 +92,8 @@ def head(title, desc, p):
 
 
 NAV = [("desclock", "apps/DesClock.html", "DesClock"), ("visarypdf", "apps/VisaryPDF.html", "VisaryPDF"),
-       ("websites", "index.html#websites", "Websites"), ("privacy", "privacy-policy.html", "Privacy"),
-       ("terms", "terms.html", "Terms")]
+       ("websites", "index.html#websites", "Websites"), ("support", "support.html", "Support"),
+       ("privacy", "privacy-policy.html", "Privacy")]
 
 
 def header(active, p):
@@ -90,7 +106,7 @@ def header(active, p):
     <nav class="nav" aria-label="Main">
 {links}
     </nav>
-    <a class="btn btn-ink btn-sm" href="{p}support.html">Get support</a>
+    <a class="btn btn-ink btn-sm" href="{p}index.html#apps">Get the apps</a>
   </div>
 </header>
 """
@@ -189,7 +205,7 @@ def product_tile(p, href, ext, art, kind, name, text, cta):
 def build_home():
     p = ""
     out = head("VISHVPlus — Windows apps and online services",
-               "VISHVPlus makes DesClock and VisaryPDF for Windows, and runs hostinwork.com for web hosting and luvrluvr.com for online dating.", p)
+               "VISHVPlus makes DesClock and VisaryPDF for Windows, and runs hostinwork.com for web hosting and luvrluvr.com for online dating.", p, "")
     out += header("", p)
     dc, vp = APPS["desclock"], APPS["visarypdf"]
     icon = lambda a: f'<img src="{p}{a["icon_lg"]}" alt="" width="160" height="160" loading="lazy" decoding="async">'
@@ -198,7 +214,7 @@ def build_home():
   <div class="wrap intro-inner">
     <h1>Focused software that puts you first.</h1>
     <div class="intro-side">
-      <p class="lead">VISHVPlus builds Windows apps and runs online services that are fast, private by default and simple to use.</p>
+      <p class="lead">VISHVPlus builds Windows apps and runs online services that are fast, dependable and simple to use.</p>
       <div class="btn-row"><a class="btn btn-ink" href="#apps">See our apps</a><a class="text-link" href="support.html">Get support</a></div>
     </div>
   </div>
@@ -243,7 +259,7 @@ def build_home():
     <div class="pillars">
       <div><h3>Private by default</h3><p>Our Windows apps have no telemetry, no ads and no account to create. Your files stay on your PC.</p></div>
       <div><h3>Fast and light</h3><p>Quick to install, quick to start and easy on your computer, with nothing running that you didn't ask for.</p></div>
-      <div><h3>Real support</h3><p>Each app has its own support page and privacy section, and every ticket is read.</p></div>
+      <div><h3>Real support</h3><p>Open a ticket for any app and follow it to an answer. Each app also has its own privacy section.</p></div>
     </div>
   </div>
 </section>
@@ -284,8 +300,8 @@ WINDOW = """<figure style="margin:0">
 
 APP_PAGES = {
     "desclock": dict(
-        title="DesClock — VISHVPlus",
-        desc="DesClock is a lightweight, customizable digital or analog desktop clock widget for Windows, with four analog faces, saved looks and multi-monitor snapping. No telemetry, no ads.",
+        title="DesClock — Desktop clock widget for Windows | VISHVPlus",
+        desc="A customizable digital or analog desktop clock widget for Windows: four analog faces, saved looks and multi-monitor snapping. No telemetry, no ads.",
         h1="A desktop clock that stays out of your way.",
         lead="DesClock sits quietly on your desktop: a digital or analog face in four styles, styled exactly how you like, at any size. It hides during full-screen games, never touches the network, and stays out of your taskbar.",
         meta=["Windows 10 (1809+) &amp; 11", "No network access", "No ads", "No AI"],
@@ -310,8 +326,8 @@ APP_PAGES = {
         note="",
     ),
     "visarypdf": dict(
-        title="VisaryPDF — VISHVPlus",
-        desc="VisaryPDF is a fast, private PDF reader, editor and converter for Windows: fill, sign and create forms, redact, convert to Word, PowerPoint and Excel, batch-process files, and make scans searchable with on-device OCR.",
+        title="VisaryPDF — PDF editor and converter for Windows | VISHVPlus",
+        desc="A fast, private PDF app for Windows. Read, edit, sign, redact, fill forms, convert to Word and Excel, and make scans searchable with on-device OCR.",
         h1="Every PDF task, one fast app.",
         lead="Read, edit, sign, protect, redact and convert PDFs in one lightweight Windows app. Turn scans into searchable text with on-device OCR, and process whole folders at once.",
         meta=["Windows 10 &amp; 11", "x64, x86 &amp; ARM64", "No account", "No ads", "No telemetry"],
@@ -352,7 +368,7 @@ def build_app(key):
     stats = "".join(f'<div class="stat"><b>{v}</b><span>{l}</span></div>' for v, l in d["stats"])
     reqs = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in d["reqs"])
     note = f'<p class="note">{d["note"]}</p>' if d["note"] else ""
-    out = head(d["title"], d["desc"], p) + header(key, p)
+    out = head(d["title"], d["desc"], p, a["page"], f"og-{key}.png", f"{a['name']}: {d['h1']}") + header(key, p)
     out += f"""<main id="main" class="app-page app-{key}">
 <section class="app-hero">
   <div class="wrap">
@@ -395,7 +411,7 @@ def build_app(key):
   <div class="wrap get-inner">
     <img src="{p}{a['icon_lg']}" alt="" width="96" height="96" loading="lazy" decoding="async">
     <h2>Get {a['name']} for Windows</h2>
-    <p>One purchase on the Microsoft Store. Updates included.</p>
+    <p>Available on the Microsoft Store.</p>
     {badge(a['store'], a['name'])}
     <p class="get-help">Questions? <a class="inline-link" href="{p}support.html">Open a support ticket</a>.</p>
   </div>
@@ -455,7 +471,7 @@ def summary_cards(items):
 def legal_page(file, key, title, h1, lead, updated, intro, body, summary, desc):
     p = ""
     body, toc = with_toc(clean_legal(body))
-    out = head(title, desc, p) + header(key, p)
+    out = head(title, desc, p, file) + header(key, p)
     out += f"""<main id="main">
 <section class="page-head"><div class="wrap">
   <h1>{h1}</h1>
@@ -516,7 +532,7 @@ def build_support():
         f'Those websites are separate services. Please use the contact options on <a href="{HW_URL}"{EXT}>hostinwork.com</a> '
         f'or <a href="{LL_URL}"{EXT}>luvrluvr.com</a>.']]
     items = "\n".join(f"<details><summary>{q}</summary><p>{re.sub(r' style=\"[^\"]*\"', '', a)}</p></details>" for q, a in faqs)
-    out = head("Support — VISHVPlus", "Get support for VISHVPlus apps. Open a support ticket in a minute, no email needed.", p)
+    out = head("Support — VISHVPlus", "Get support for VISHVPlus apps. Open a support ticket in a minute, no email needed.", p, "support.html")
     out += header("support", p)
     out += f"""<main id="main">
 <section class="page-head"><div class="wrap">
@@ -538,6 +554,33 @@ def build_support():
     (ROOT / "support.html").write_text(out)
 
 
+# ---------------------------------------------------------------- 404, sitemap, robots
+
+def build_404():
+    # Served for any missing address at any depth, so links must be absolute.
+    p = SITE_URL
+    out = head("Page not found — VISHVPlus", "This page does not exist or has moved.", p, None) + header("", p)
+    out += f"""<main id="main">
+<section class="page-head"><div class="wrap">
+  <p class="kicker">Error 404</p>
+  <h1>We can't find that page.</h1>
+  <p>The address may be mistyped, or the page may have moved.</p>
+  <div class="btn-row"><a class="btn btn-ink" href="{p}">Go to the home page</a><a class="text-link" href="{p}support.html">Get support</a></div>
+</div></section>
+</main>
+"""
+    out += footer(p) + tail(p)
+    (ROOT / "404.html").write_text(out)
+
+
+def build_crawler_files():
+    paths = ["", APPS["desclock"]["page"], APPS["visarypdf"]["page"], "support.html", "privacy-policy.html", "terms.html"]
+    urls = "".join(f"  <url><loc>{SITE_URL}{x}</loc></url>\n" for x in paths)
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
+
+
 if __name__ == "__main__":
     VERSION = build_assets()
     build_home()
@@ -546,4 +589,6 @@ if __name__ == "__main__":
     build_privacy()
     build_terms()
     build_support()
+    build_404()
+    build_crawler_files()
     print("Built site, assets version", VERSION)
