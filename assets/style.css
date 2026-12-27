@@ -84,18 +84,26 @@ h1, h2, h3 { font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
 .intro h1 { font-size: clamp(2.7rem, 6.2vw, 5rem); max-width: 15ch; }
 .intro .lead { font-size: 21px; color: var(--muted); margin-bottom: 26px; }
 
-.feature-banner { display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; gap: 32px; text-decoration: none; background: var(--navy-900); color: #fff; border-radius: var(--radius); padding: 48px 56px; overflow: hidden; }
-.feature-banner h2 { font-size: clamp(2rem, 4vw, 3rem); }
-.feature-banner p { color: rgba(255, 255, 255, 0.78); margin: 14px 0 22px; max-width: 560px; }
-.feature-banner .tile-cta { color: #fff; }
-.fb-art { display: grid; place-items: center; }
-.fb-art img { width: 200px; border-radius: 44px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4); transform: rotate(-6deg); transition: transform .4s ease; }
-.feature-banner:hover .fb-art img { transform: rotate(0deg) scale(1.03); }
+
+/* ---------- Hosting banner ---------- */
+.hosting { display: grid; grid-template-columns: 1.4fr 0.8fr; align-items: center; gap: 56px; background: var(--navy-900); color: #fff; border-radius: var(--radius); padding: 52px 56px; }
+.hosting h2, .hosting h3 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); }
+.hosting p { color: rgba(255, 255, 255, 0.8); margin: 16px 0 26px; font-size: 19px; max-width: 560px; }
+.hosting .text-link { color: #fff; text-decoration-color: rgba(255, 255, 255, 0.4); }
+.hosting ul { list-style: none; margin: 0; padding: 0; font-size: 19px; font-weight: 700; }
+.hosting li { padding: 13px 0; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.hosting li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
+#hosting { scroll-margin-top: 96px; }
+.other-app { display: flex; align-items: center; gap: 22px; margin-top: 24px; padding: 24px; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.other-app:hover { border-color: var(--line-strong); }
+.other-app img { border-radius: 16px; flex: none; }
+.other-app b { display: block; font-size: 22px; }
+.other-app span span { color: var(--muted); }
 
 /* ---------- Sections ---------- */
 .section { padding: 96px 0; }
 .section-alt { background: var(--bg-2); }
-#apps + #websites { padding-top: 24px; }
+#apps + #websites { padding-top: 0; padding-bottom: 56px; }
 .app-hero { padding-bottom: 96px; }
 .section-head { margin-bottom: 40px; }
 .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); }
@@ -104,16 +112,12 @@ h1, h2, h3 { font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
 
 /* ---------- Tiles (image-topped cards) ---------- */
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-.tiles-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tile { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); }
 .tile-art { aspect-ratio: 16 / 9; border-radius: var(--radius); display: grid; place-items: center; overflow: hidden; }
 .tile-art img { width: 34%; max-width: 160px; border-radius: 22%; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3); transition: transform .35s ease; }
-.tile:hover .tile-art img, .tile:hover .mono-big { transform: translateY(-6px) scale(1.04); }
+.tile:hover .tile-art img { transform: translateY(-6px) scale(1.04); }
 .art-indigo { background: radial-gradient(120% 120% at 20% 0%, #6b63f5, #2a1fa8 70%); }
 .art-violet { background: radial-gradient(120% 120% at 80% 0%, #8a7cf0, #3b2ba8 70%); }
-.art-navy { background: radial-gradient(120% 120% at 20% 0%, var(--navy-500), var(--navy-950) 75%); }
-.art-copper { background: radial-gradient(120% 120% at 80% 0%, var(--copper-300), var(--copper-800) 80%); }
-.mono-big { font-size: clamp(4rem, 9vw, 7rem); font-weight: 700; color: rgba(255, 255, 255, 0.92); line-height: 1; transition: transform .35s ease; }
 .tile-body { padding-top: 22px; }
 .tile-body .kicker { margin-bottom: 8px; }
 .tile-body h3 { font-size: 28px; }
@@ -122,9 +126,6 @@ h1, h2, h3 { font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
 .tile-cta::after { content: " \2192"; }
 a[target="_blank"] .tile-cta::after { content: " \2197"; }
 .tile:hover .tile-cta { text-decoration-color: var(--copper-400); }
-.tiles-3 .tile-body h3 { font-size: 24px; }
-.tiles-3 .tile-art img { width: 30%; }
-.tiles-3 .mono-big { font-size: 4.5rem; }
 
 /* ---------- Mission ---------- */
 .mission { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -299,13 +300,10 @@ form.support-form button { justify-self: start; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
+  .hosting { grid-template-columns: 1fr; gap: 32px; }
   .header-inner { gap: 24px; }
   .nav { gap: 20px; }
   .intro-inner { grid-template-columns: 1fr; gap: 24px; padding-top: 64px; padding-bottom: 48px; }
-  .feature-banner { grid-template-columns: 1fr; padding: 36px; }
-  .fb-art { order: -1; justify-items: start; }
-  .fb-art img { width: 110px; border-radius: 26px; }
-  .tiles-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .two-col, .pillars { grid-template-columns: 1fr; }
   .pillars { gap: 28px; }
@@ -322,8 +320,8 @@ form.support-form button { justify-self: start; }
   .nav { order: 3; flex-basis: 100%; flex-wrap: wrap; gap: 0 15px; }
   .section { padding: 64px 0; }
   .section-head.split { grid-template-columns: 1fr; gap: 10px; }
-  .tiles, .tiles-3, .feat-grid, .summary { grid-template-columns: 1fr; }
-  .feature-banner, .band { padding: 28px 22px; }
+  .tiles, .feat-grid, .summary { grid-template-columns: 1fr; }
+  .hosting, .band { padding: 28px 22px; }
   .app-hero { padding-top: 48px; padding-bottom: 64px; }
   .app-hero-icon { width: 96px; height: 96px; border-radius: 22px; }
   .app-stage { margin-top: 40px; padding: 28px 16px; border-radius: 14px; }
@@ -335,5 +333,5 @@ form.support-form button { justify-self: start; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   @view-transition { navigation: none; }
-  .fb-art img, .tile-art img, .mono-big { transition: none; }
+  .tile-art img { transition: none; }
 }

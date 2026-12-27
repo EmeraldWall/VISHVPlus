@@ -24,6 +24,7 @@ SITE_URL = "https://emeraldwall.github.io/VISHVPlus/"
 DC_STORE = "https://apps.microsoft.com/detail/9N9BN0W920H2?hl=en-us&gl=IN&ocid=pdpshare"
 VP_STORE = "https://apps.microsoft.com/detail/9P708BJJZGDN"
 HW_URL = "https://hostinwork.com/"
+HW_PLANS = "https://hostinwork.com/web-hosting/compare-plans/"
 LL_URL = "https://www.luvrluvr.com/"
 BADGE_IMG = "https://get.microsoft.com/images/en-us%20dark.svg"
 EXT = ' target="_blank" rel="noopener"'
@@ -55,7 +56,7 @@ VERSION = "dev"
 
 # ---------------------------------------------------------------- page chrome
 
-def head(title, desc, p, path, og="og-home.png", og_alt="VISHVPlus: a desktop clock and a PDF editor for Windows"):
+def head(title, desc, p, path, og="og-home.png", og_alt="VISHVPlus: Windows apps and web hosting"):
     """path is the page's address below SITE_URL; None means "do not index" (the 404 page)."""
     url = SITE_URL + (path or "")
     where = '<meta name="robots" content="noindex">' if path is None else f'''<link rel="canonical" href="{url}">
@@ -92,7 +93,7 @@ def head(title, desc, p, path, og="og-home.png", og_alt="VISHVPlus: a desktop cl
 
 
 NAV = [("desclock", "apps/DesClock.html", "DesClock"), ("visarypdf", "apps/VisaryPDF.html", "VisaryPDF"),
-       ("websites", "index.html#websites", "Websites"), ("support", "support.html", "Support"),
+       ("hosting", "index.html#hosting", "Hosting"), ("support", "support.html", "Support"),
        ("privacy", "privacy-policy.html", "Privacy")]
 
 
@@ -117,7 +118,7 @@ def footer(p):
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <img src="{p}assets/brand/wordmark-white.svg" alt="VISHVPlus" width="888" height="178">
-      <p>Maker of DesClock and VisaryPDF for Windows.</p>
+      <p>Maker of DesClock and VisaryPDF for Windows. Hosting at hostinwork.com.</p>
     </div>
     <div>
       <h2>Apps</h2>
@@ -170,14 +171,20 @@ APPS = {
     ),
 }
 
-SITES = [
-    dict(name="hostinwork", url=HW_URL, domain="hostinwork.com", kind="Web hosting &amp; domains", mono="H", tone="",
-         text="Shared, WordPress, VPS and dedicated hosting, domain names, and installers for more than 40 web apps.",
-         chips=["Web hosting", "Domains", "WordPress"]),
-    dict(name="luvrluvr", url=LL_URL, domain="luvrluvr.com", kind="Online dating", mono="L", tone=" copper",
-         text="A dating site for people who want to meet in person. An app is in the works.",
-         chips=["Online dating", "App coming soon"]),
-]
+# Trial and uptime figures are the ones hostinwork.com advertises on its home page.
+HOSTING = ["Web hosting", "WordPress hosting", "VPS", "Dedicated servers", "Domain names"]
+
+
+def hosting_banner(h="h2"):
+    items = "".join(f"<li>{x}</li>" for x in HOSTING)
+    return f"""<div class="hosting">
+  <div>
+    <{h}>Need a website? Host it with hostinwork.</{h}>
+    <p>Our hosting service has plans for a first site up to a dedicated server. 30-day free trial and a 99.9% uptime guarantee.</p>
+    <div class="btn-row"><a class="btn btn-copper" href="{HW_PLANS}"{EXT}>Compare hosting plans</a><a class="text-link" href="{HW_URL}"{EXT}>Visit hostinwork.com</a></div>
+  </div>
+  <ul>{items}</ul>
+</div>"""
 
 
 def band(p, title, text, btn_href, btn_label):
@@ -202,31 +209,24 @@ def product_tile(p, href, ext, art, kind, name, text, cta):
 
 def build_home():
     p = ""
-    out = head("VISHVPlus | DesClock and VisaryPDF for Windows",
-               "VISHVPlus makes DesClock and VisaryPDF for Windows, and runs hostinwork.com for web hosting and luvrluvr.com for online dating.", p, "")
+    out = head("VISHVPlus | Windows apps and web hosting",
+               "VISHVPlus makes DesClock and VisaryPDF for Windows and runs hostinwork.com, with web, WordPress and VPS hosting and domain names.", p, "")
     out += header("", p)
     dc, vp = APPS["desclock"], APPS["visarypdf"]
     icon = lambda a: f'<img src="{p}{a["icon_lg"]}" alt="" width="160" height="160" loading="lazy" decoding="async">'
     out += f"""<main id="main">
 <section class="intro">
   <div class="wrap intro-inner">
-    <h1>A desktop clock and a PDF editor for Windows.</h1>
+    <h1>Windows apps and web hosting.</h1>
     <div class="intro-side">
-      <p class="lead">We make DesClock and VisaryPDF, both sold on the Microsoft Store. We also run hostinwork.com for web hosting and luvrluvr.com for dating.</p>
-      <div class="btn-row"><a class="btn btn-ink" href="#apps">See the apps</a><a class="text-link" href="support.html">Get support</a></div>
+      <p class="lead">We make DesClock, a desktop clock, and VisaryPDF, a PDF editor. We also run hostinwork.com, where you can host a website or buy a domain.</p>
+      <div class="btn-row"><a class="btn btn-ink" href="#apps">See the apps</a><a class="text-link" href="#hosting">See web hosting</a></div>
     </div>
   </div>
 </section>
 
-<section class="wrap" aria-label="Featured">
-  <a class="feature-banner" href="{vp['page']}#whats-new">
-    <div class="fb-text">
-      <h2>VisaryPDF 2.5 is out</h2>
-      <p>You can now run OCR, watermarks or redaction on many PDFs at once, export to PowerPoint, and turn a printed form into one you can fill in.</p>
-      <span class="tile-cta">See what's new</span>
-    </div>
-    <div class="fb-art" aria-hidden="true"><img src="{p}{vp['icon_lg']}" alt="" width="200" height="200" fetchpriority="high"></div>
-  </a>
+<section class="wrap" id="hosting" aria-label="Web hosting">
+  {hosting_banner()}
 </section>
 
 <section class="section" id="apps">
@@ -241,11 +241,7 @@ def build_home():
 
 <section class="section" id="websites">
   <div class="wrap">
-    <div class="section-head split"><h2>Websites</h2><p>Separate services, each with its own support.</p></div>
-    <div class="tiles">
-      {product_tile(p, SITES[0]['url'], True, ("art-navy", '<span class="mono-big">H</span>'), SITES[0]['kind'], "hostinwork.com", SITES[0]['text'], "Visit hostinwork.com")}
-      {product_tile(p, SITES[1]['url'], True, ("art-copper", '<span class="mono-big">L</span>'), SITES[1]['kind'], "luvrluvr.com", SITES[1]['text'], "Visit luvrluvr.com")}
-    </div>
+    <div class="section-head split"><h2>luvrluvr</h2><p>Our blog about relationships. <a class="inline-link" href="{LL_URL}"{EXT}>Read it at luvrluvr.com</a></p></div>
   </div>
 </section>
 
@@ -400,11 +396,8 @@ def build_app(key):
 <section class="section">
   <div class="wrap">
     <div class="section-head"><h2>Also from VISHVPlus</h2></div>
-    <div class="tiles tiles-3">
-      {product_tile(p, p + o['page'], False, ("art-indigo" if other == "desclock" else "art-violet", f'<img src="{p}{o["icon_lg"]}" alt="" width="120" height="120" loading="lazy" decoding="async">'), o['kind'], o['name'], o['card'], "See " + o['name'])}
-      {product_tile(p, SITES[0]['url'], True, ("art-navy", '<span class="mono-big">H</span>'), SITES[0]['kind'], "hostinwork.com", SITES[0]['text'], "Visit hostinwork.com")}
-      {product_tile(p, SITES[1]['url'], True, ("art-copper", '<span class="mono-big">L</span>'), SITES[1]['kind'], "luvrluvr.com", SITES[1]['text'], "Visit luvrluvr.com")}
-    </div>
+    {hosting_banner("h3")}
+    <a class="other-app" href="{p}{o['page']}"><img src="{p}{o['icon']}" alt="" width="72" height="72" loading="lazy" decoding="async"><span><b>{o['name']}</b><span>{o['card']}</span></span></a>
   </div>
 </section>
 </main>
