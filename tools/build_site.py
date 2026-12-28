@@ -21,8 +21,8 @@ META = json.loads((CONTENT / "meta.json").read_text())
 # Public address of the site. Change this one line if the site moves, then rebuild.
 SITE_URL = "https://vishvplus.github.io/"
 
-# Set to True once VisaryPDF 3 can be downloaded from the Microsoft Store, then rebuild.
-VISARYPDF_3 = False
+# Set to True once VisaryPDF 2.8 can be downloaded from the Microsoft Store, then rebuild.
+VISARYPDF_2_8 = False
 
 DC_STORE = "https://apps.microsoft.com/detail/9N9BN0W920H2?hl=en-us&gl=IN&ocid=pdpshare"
 VP_STORE = "https://apps.microsoft.com/detail/9P708BJJZGDN"
@@ -327,7 +327,7 @@ APP_PAGES = {
         visual=WINDOW,
         features=[
             ("Reading", "Open files in tabs, view one page or two side by side, add bookmarks, and have a document read aloud. Each file reopens where you left off."),
-            *([("Books and Markdown", "Read EPUB books in your own text size, font and spacing, and Markdown files as finished pages. Both can be exported as a PDF.")] if VISARYPDF_3 else []),
+            *([("Books and Markdown", "Read EPUB books in your own text size, font and spacing, and Markdown files as finished pages. Both can be exported as a PDF.")] if VISARYPDF_2_8 else []),
             ("Search", "See every result with the words around it, or search all the PDFs in a folder."),
             ("Editing and comments", "Correct text in place, and add text, notes, highlights, drawings, shapes, stamps and links."),
             ("Forms", "Fill in forms, add and edit fields, or turn a printed form into one you can fill in."),
@@ -338,9 +338,9 @@ APP_PAGES = {
             ("Text recognition", "Make scanned pages searchable on your PC. English is included, and you can add more than 100 other languages for free."),
             ("Many files at once", "Run text recognition, watermarks, redaction and other jobs on a whole set of PDFs."),
             ("Compare and check", "Compare the text of two PDFs word by word, and check a document for accessibility problems."),
-            *([] if VISARYPDF_3 else [("Printing", "See each page as it will print, with your comments and form entries, before you print it.")]),
+            *([] if VISARYPDF_2_8 else [("Printing", "See each page as it will print, with your comments and form entries, before you print it.")]),
         ],
-        release=(("What's new in 3", "A simpler window: one row at the top, the page below it, and the editing tools only when you press Edit. You can now read EPUB books and Markdown files. The start page shows what you were reading and how far you got.") if VISARYPDF_3 else
+        release=(("What's new in 2.8", "A simpler window: one row at the top, the page below it, and the editing tools only when you press Edit. You can now read EPUB books and Markdown files. The start page shows what you were reading and how far you got.") if VISARYPDF_2_8 else
                  ("What's new in 2.7", "Clearer menus, word and character counts in document properties, and presenting from any page. Your name on comments starts blank, so your Windows name isn't shared by accident.")),
         reqs=[("OS", "Windows 10 1809 or later, Windows 11"), ("Processor", "x64, x86, ARM64"), ("Text recognition", "Built in on x64 and x86. On ARM64 it uses the languages installed in Windows"), ("Read aloud", "The voices built into Windows")],
         note="Comparing looks at text only, not images or formatting.",

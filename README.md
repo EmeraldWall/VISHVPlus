@@ -21,8 +21,8 @@ without it the files are copied unminified) and updates the `?v=` cache-busting 
 It also writes `404.html`, `sitemap.xml` and `robots.txt`. If the site moves to another address,
 change `SITE_URL` at the top of `tools/build_site.py` and rebuild.
 
-When VisaryPDF 3 is in the Microsoft Store, set `VISARYPDF_3 = True` in `tools/build_site.py` and rebuild.
-That switches its page to the version 3 text.
+When VisaryPDF 2.8 is in the Microsoft Store, set `VISARYPDF_2_8 = True` in `tools/build_site.py` and rebuild.
+That switches its page to the version 2.8 text.
 
 Share images (1200x630) are in `assets/social/`.
 
