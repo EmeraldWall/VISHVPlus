@@ -21,6 +21,9 @@ META = json.loads((CONTENT / "meta.json").read_text())
 # Public address of the site. Change this one line if the site moves, then rebuild.
 SITE_URL = "https://vishvplus.github.io/"
 
+# Set to True once VisaryPDF 3 can be downloaded from the Microsoft Store, then rebuild.
+VISARYPDF_3 = False
+
 DC_STORE = "https://apps.microsoft.com/detail/9N9BN0W920H2?hl=en-us&gl=IN&ocid=pdpshare"
 VP_STORE = "https://apps.microsoft.com/detail/9P708BJJZGDN"
 HW_URL = "https://hostinwork.com/"
@@ -158,13 +161,12 @@ def badge(url, name, lazy=True):
 
 APPS = {
     "desclock": dict(
-        name="DesClock", page="apps/DesClock.html", store=DC_STORE, kind="Desktop clock widget",
+        name="DesClock", page="apps/DesClock.html", store=DC_STORE, kind="Clock, timer and stopwatch",
         icon="assets/desclock-icon-256.webp", icon_lg="assets/desclock-icon-512.webp",
-        card="Puts a digital or analog clock on your desktop. Change the size, fonts and colors, and place it on any monitor.",
-        chips=["Microsoft Store", "Windows 10 &amp; 11", "Multi-monitor"],
-    ),
+        card="A clock, a timer and a stopwatch for your desktop. Pick a face or design your own, and place each one where you want it.",
+            ),
     "visarypdf": dict(
-        name="VisaryPDF", page="apps/VisaryPDF.html", store=VP_STORE, kind="PDF reader, editor &amp; converter",
+        name="VisaryPDF", page="apps/VisaryPDF.html", store=VP_STORE, kind="PDF reader, editor and converter",
         icon="assets/visarypdf-icon.webp", icon_lg="assets/visarypdf-icon.webp",
         card="Edit text, fill and sign forms, redact, convert to Word or Excel, and make scanned pages searchable.",
         chips=["Microsoft Store", "Windows 10 &amp; 11", "x64 &middot; x86 &middot; ARM64"],
@@ -219,7 +221,7 @@ def build_home():
   <div class="wrap intro-inner">
     <h1>Windows apps and web hosting.</h1>
     <div class="intro-side">
-      <p class="lead">We make DesClock, a desktop clock, and VisaryPDF, a PDF editor. We also run hostinwork.com, where you can host a website or buy a domain.</p>
+      <p class="lead">We make DesClock, a clock and timer for your desktop, and VisaryPDF, a PDF editor. We also run hostinwork.com, where you can host a website or buy a domain.</p>
       <div class="btn-row"><a class="btn btn-ink" href="#apps">See the apps</a><a class="text-link" href="#hosting">See web hosting</a></div>
     </div>
   </div>
@@ -250,7 +252,7 @@ def build_home():
     <h2>What to expect from our apps</h2>
     <div class="pillars">
       <div><h3>No account, ads or tracking</h3><p>You install the app and use it. We don't collect usage data.</p></div>
-      <div><h3>They work offline</h3><p>DesClock never connects to the internet. VisaryPDF connects only if you add a timestamp or validation data to a certificate signature.</p></div>
+      <div><h3>Your files stay with you</h3><p>DesClock never sends anything out. VisaryPDF goes online only when you ask it to, such as to add a signature timestamp or download a language for text recognition.</p></div>
       <div><h3>Support by ticket</h3><p>Report a bug or ask a question on the support page, and follow the replies in your ticket.</p></div>
     </div>
   </div>
@@ -292,28 +294,28 @@ WINDOW = """<figure style="margin:0">
 
 APP_PAGES = {
     "desclock": dict(
-        title="DesClock: desktop clock widget for Windows | VISHVPlus",
-        desc="A customizable digital or analog desktop clock widget for Windows: four analog faces, saved looks and multi-monitor snapping. No telemetry, no ads.",
-        h1="A clock for your Windows desktop.",
-        lead="Choose a digital clock or one of four analog faces, set the size, fonts and colors, and put it where you want it. It hides during full-screen games and never goes online.",
-        meta=["Windows 10 (1809+) &amp; 11", "No network access", "No ads", "No AI"],
-        visual=f'<div class="clock-card" aria-label="Live preview of the time">{clock_svg()}<div class="clock-time" data-clock="time">12:00</div><div class="clock-date" data-clock="date">Today</div></div>',
+        title="DesClock: clock, timer and stopwatch for Windows | VISHVPlus",
+        desc="A clock, timer and stopwatch for your Windows desktop. Choose a face or design your own, place each one on any monitor, and time races with photos.",
+        h1="A clock, timer and stopwatch for your desktop.",
+        lead="Show one, two or all three on your Windows desktop. Pick a ready-made face or design your own, and set the size, place and colors of each one. They hide while you play or work in full screen.",
+        meta=["Windows 10 (1809+) &amp; 11", "No account", "No ads", "No tracking"],
+        visual=f'<div class="clock-card" aria-label="Live preview of the time">{clock_svg()}<div class="clock-time" data-clock="time">12:00</div><div class="clock-date" data-clock="date">Today</div><div class="clock-minis" aria-hidden="true"><div><span>Timer</span><b>25:00</b></div><div><span>Stopwatch</span><b>00:42.318</b></div></div></div>',
         features=[
-            ("Digital or analog", "Switch faces any time. Analog comes in four styles: Classic, Minimal, Roman and Modern."),
-            ("Size", "From 50% to 300%, set in Settings or by holding Ctrl and scrolling over the clock."),
-            ("Time and date format", "12-hour or 24-hour time (with a matching 24-hour dial), seconds on or off, and any date format you like."),
-            ("Fonts", "Pick the font, size, weight and color for the time and date separately, with an optional outline around digital text."),
-            ("Colors", "Hour, minute and second hands, the numbers, the dial, and the face's fill color and opacity."),
-            ("Shadow", "A drop shadow with its own strength, softness, distance and color, so the clock is readable on any wallpaper."),
-            ("Saved looks", "Keep your favorite styles and switch between them in one click."),
-            ("Position", "Drag it anywhere, or snap it to any of 9 positions on whichever monitor you choose."),
-            ("Lock or click-through", "Pin it in place, or let clicks pass straight through to whatever is underneath."),
-            ("Hides in full screen", "Disappears during full-screen apps and games, and comes back afterwards."),
-            ("Themes", "Light, dark or match-Windows theme, with an accent-colored Settings window."),
-            ("Startup", "Always-on-top and start-with-Windows toggles, and it remembers its position across shutdowns."),
+            ("Three widgets", "Use the clock, timer and stopwatch separately, or group them in a row or column that moves together."),
+            ("Analog faces", "Six hand shapes, six numeral styles, ticking or sweeping seconds, and a 24-hour dial."),
+            ("Digital faces", "13 clock fonts are included, and you can use any font on your PC. There is also a flip clock and a face that writes the time in words."),
+            ("Your own design", "Click a part of the face to change it. Undo and redo while you work, and share a face as a code or a file."),
+            ("Colors", "Recolor the whole face with a theme, your Windows accent or colors from your wallpaper. Gradients and see-through backgrounds work too."),
+            ("Extra information", "Show the date, weekday, week number, battery level, a second time zone or your own text."),
+            ("Timer", "Save presets and see the time left as a bar or ring. A sound, a flash and a Windows notification tell you when time is up."),
+            ("Stopwatch", "Times to the thousandth of a second, with laps and split times. Runs are saved and can be exported to a spreadsheet."),
+            ("Shortcuts and schedules", "Start or stop from any app with a keyboard shortcut, or set a date and time for it to start by itself."),
+            ("Race timing", "Stop the clock with a camera, a timing gate, a foot switch or a network signal. Each finisher gets a place and a time, and a photo if you use the camera."),
+            ("Size and position", "Set each widget from 50% to 300%, drag it anywhere or snap it to an edge or corner, on any monitor."),
+            ("Out of the way", "Widgets can fade when you point at them, let clicks pass through, and hide during full-screen apps, games and Focus sessions."),
         ],
-        release=("What's new", "Four analog faces, a clock size option, seconds, saved looks, per-part analog colors, outline and shadow controls, monitor choice, lock and click-through, hiding during full-screen apps, and a position that survives restarts."),
-        reqs=[("OS", "Windows 10 1809 or later, Windows 11"), ("Device", "PC"), ("Network", "None needed"), ("Language", "English (United States)")],
+        release=("What's new in 4.2.1", "A glass background that shows your wallpaper softly blurred, 13 clock fonts, and four new faces: flip cards, two-color digits, the time in words and a 24-hour dial. You can recolor a face in one click, change a part by clicking it, and undo your changes."),
+        reqs=[("OS", "Windows 10 1809 or later, Windows 11"), ("Processor", "x64, x86, ARM64"), ("Race timing", "A webcam, timing gate, foot switch or network signal, if you want automatic timing")],
         note="",
     ),
     "visarypdf": dict(
@@ -321,25 +323,27 @@ APP_PAGES = {
         desc="A fast, private PDF app for Windows. Read, edit, sign, redact, fill forms, convert to Word and Excel, and make scans searchable with on-device OCR.",
         h1="Read, edit and convert PDFs on Windows.",
         lead="Change text, fill and sign forms, remove sensitive content, and convert to Word, Excel or PowerPoint. Your files are processed on your PC and never uploaded.",
-        meta=["Windows 10 &amp; 11", "x64, x86 &amp; ARM64", "No account", "No ads", "No telemetry"],
+        meta=["Windows 10 &amp; 11", "Free trial", "Pay once", "No account", "No ads"],
         visual=WINDOW,
         features=[
-            ("Reading", "Tabs, four page layouts, Read mode, thumbnails, outline and your own bookmarks, plus read aloud with the voices in Windows."),
-            ("Search", "Search with a results list and the words around each match, or search every PDF in a folder at once."),
-            ("Editing and comments", "Change text in place, add text boxes, stamps, drawings and shapes, highlight, underline and comment."),
-            ("Forms", "Fill forms in place, create and edit fields, or turn a printed form into a fillable one automatically."),
-            ("Sign", "Visual signatures drawn, typed or from an image, or standard digital signatures with a certificate."),
-            ("Protect and redact", "Password-protect with AES-256, truly remove content with redaction, and strip hidden information."),
-            ("Pages", "Reorder, crop, split, extract and insert pages; add watermarks, page numbers, headers, footers and Bates numbers."),
-            ("Convert", "Word (as-is or structured), PowerPoint, Excel, web page, Markdown, PDF/A, text and images."),
-            ("On-device OCR", "Make scanned PDFs searchable and copyable with the OCR engine built into Windows."),
-            ("Batch processing", "Run OCR, watermarks, redaction and more on many PDFs at once. Originals are never changed."),
-            ("Compare and check", "Compare two PDFs word by word, and check accessibility with one-click fixes."),
-            ("Print and compress", "Sharp vector printing with comments and form values, and smaller copies with Compress."),
+            ("Reading", "Open files in tabs, view one page or two side by side, add bookmarks, and have a document read aloud. Each file reopens where you left off."),
+            *([("Books and Markdown", "Read EPUB books in your own text size, font and spacing, and Markdown files as finished pages. Both can be exported as a PDF.")] if VISARYPDF_3 else []),
+            ("Search", "See every result with the words around it, or search all the PDFs in a folder."),
+            ("Editing and comments", "Correct text in place, and add text, notes, highlights, drawings, shapes, stamps and links."),
+            ("Forms", "Fill in forms, add and edit fields, or turn a printed form into one you can fill in."),
+            ("Signing", "Draw or type your signature, use a picture of it, or sign with a certificate."),
+            ("Passwords and redaction", "Lock a file with an AES-256 password. Redaction takes the text and pictures out of the file instead of covering them."),
+            ("Pages", "Move, rotate, crop, split, extract and insert pages. Add page numbers, headers, footers, watermarks and Bates numbers."),
+            ("Convert", "Export to Word, Excel, PowerPoint, a web page, Markdown, text, images or PDF/A, and make PDFs from photos."),
+            ("Text recognition", "Make scanned pages searchable on your PC. English is included, and you can add more than 100 other languages for free."),
+            ("Many files at once", "Run text recognition, watermarks, redaction and other jobs on a whole set of PDFs."),
+            ("Compare and check", "Compare the text of two PDFs word by word, and check a document for accessibility problems."),
+            *([] if VISARYPDF_3 else [("Printing", "See each page as it will print, with your comments and form entries, before you print it.")]),
         ],
-        release=("What's new in 2.5", "Batch processing, export to PowerPoint and web pages, form field detection and editing, links and outline editing, an accessibility check, signature timestamps and long-term validation, redaction and sanitizing, Bates numbering, a new layout and sharper rendering on 4K screens."),
-        reqs=[("OS", "Windows 10 1809 or later, Windows 11"), ("Architecture", "x64, x86, ARM64"), ("OCR", "A Windows language with OCR (English on most PCs)"), ("Read aloud", "The voices built into Windows")],
-        note="VisaryPDF works offline. It only goes online if you choose to add a signature timestamp or long-term validation information when signing with a certificate. Compare checks text only, not images or formatting, and the accessibility check cannot add tags to untagged PDFs.",
+        release=(("What's new in 3", "A simpler window: one row at the top, the page below it, and the editing tools only when you press Edit. You can now read EPUB books and Markdown files. The start page shows what you were reading and how far you got.") if VISARYPDF_3 else
+                 ("What's new in 2.7", "Clearer menus, word and character counts in document properties, and presenting from any page. Your name on comments starts blank, so your Windows name isn't shared by accident.")),
+        reqs=[("OS", "Windows 10 1809 or later, Windows 11"), ("Processor", "x64, x86, ARM64"), ("Text recognition", "Built in on x64 and x86. On ARM64 it uses the languages installed in Windows"), ("Read aloud", "The voices built into Windows")],
+        note="Comparing looks at text only, not images or formatting.",
     ),
 }
 
