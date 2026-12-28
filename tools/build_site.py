@@ -4,6 +4,15 @@ Run from the repository root:  python3 tools/build_site.py
 Page text that must stay word-for-word (privacy policy, terms, support form)
 lives in tools/content/. Everything else is defined below.
 Minifying CSS/JS needs Node.js (npx esbuild); without it the unminified files are used.
+
+Do not edit the .html pages in the root and apps/ folders: this script overwrites them.
+FAQs and "last updated" dates are in tools/content/meta.json. Styles are in assets/style.css.
+
+If the repository is renamed, the site's address changes: update SITE_URL below and REPO in
+tools/content/support_script.html, then rebuild. README.md has the address too.
+
+The share images in assets/social/ (1200x630) are not made here. Replace them by hand if a
+page's headline changes.
 """
 import hashlib
 import html

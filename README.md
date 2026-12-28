@@ -1,40 +1,27 @@
-# VISHVPlus website
+# VISHVPlus
 
-Product pages, support form, privacy policy and terms for DesClock and VisaryPDF.
+We make two apps for Windows 10 and 11. Both are sold on the Microsoft Store.
 
-Live at https://vishvplus.github.io/VISHVPlus/
+## DesClock
 
-## Making changes
+A clock, timer and stopwatch for your desktop. Use a ready-made face or design your own, and put each one where you want it, on any monitor.
 
-Don't edit the `.html` files. A script writes them, and your changes would be lost on the next build.
+[About DesClock](https://vishvplus.github.io/VISHVPlus/apps/DesClock.html) | [Get it from the Microsoft Store](https://apps.microsoft.com/detail/9N9BN0W920H2)
 
-| To change | Edit |
-| --- | --- |
-| App pages, home page, menu, footer | `tools/build_site.py` |
-| Privacy policy, terms, support form | the `.html` files in `tools/content/` |
-| FAQs and "last updated" dates | `tools/content/meta.json` |
-| Styles | `assets/style.css` |
-| Script used on every page | `assets/main.js` |
+## VisaryPDF
 
-Then run this from the top folder and commit everything it changed:
+Read, edit, sign and convert PDFs. Your files are processed on your PC and never uploaded. You can try it free, then pay once.
 
-```
-python3 tools/build_site.py
-```
+[About VisaryPDF](https://vishvplus.github.io/VISHVPlus/apps/VisaryPDF.html) | [Get it from the Microsoft Store](https://apps.microsoft.com/detail/9P708BJJZGDN)
 
-You need Python 3. With Node.js installed, the CSS and JavaScript are minified too.
+## Need help?
 
-## When VisaryPDF 2.8 is in the Store
+Fill in the [support form](https://vishvplus.github.io/VISHVPlus/support.html). You need a free GitHub account to send it. Tickets are public, so leave out passwords, order numbers and private documents.
 
-The page text for 2.8 is already written. Set `VISARYPDF_2_8 = True` in `tools/build_site.py` and build.
+For a refund, go to your [Microsoft order history](https://account.microsoft.com/billing/orders).
 
-## If the address changes
+## Privacy and terms
 
-Renaming this repository changes the site's address. Update `SITE_URL` in `tools/build_site.py` and `REPO` in
-`tools/content/support_script.html`, then build. Otherwise links and support tickets go to the wrong place.
+Neither app has ads or tracking, and you don't need an account to use them.
 
-## Images and font
-
-- `assets/brand/`: logos
-- `assets/social/`: pictures shown when a page is shared, 1200 x 630. They are not made by the build, so replace them by hand if a page's headline changes.
-- `assets/fonts/`: PT Sans, under the SIL Open Font License (`LICENSE.txt` is in the folder)
+[Privacy policy](https://vishvplus.github.io/VISHVPlus/privacy-policy.html) | [Terms of service](https://vishvplus.github.io/VISHVPlus/terms.html)
