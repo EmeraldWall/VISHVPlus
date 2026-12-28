@@ -1,14 +1,28 @@
 <script>
+// The ticket travels in a web address, which the ticket page rejects when too long.
+// Non-Latin text takes up to nine characters per letter once encoded, so check the encoded length.
+const MAX_URL = 7500;
 const REPO = 'EmeraldWall/VISHVPlus';
 
 document.getElementById('support-form').addEventListener('submit', function (e) {
   e.preventDefault();
+
+  const error = document.getElementById('form-error');
+  function fail(message, id) {
+    error.textContent = message;
+    error.hidden = false;
+    document.getElementById(id).focus();
+  }
+  error.hidden = true;
 
   const app = document.getElementById('app').value;
   const category = document.getElementById('category').value;
   const subject = document.getElementById('subject').value.trim();
   const name = document.getElementById('name').value.trim();
   const description = document.getElementById('description').value.trim();
+
+  if (!subject) return fail('Please add a short subject.', 'subject');
+  if (description.length < 10) return fail('Please describe the issue in a few more words.', 'description');
 
   const title = `[${app}] [${category}] ${subject}`;
 
@@ -25,6 +39,8 @@ document.getElementById('support-form').addEventListener('submit', function (e) 
   const labels = 'support';
 
   const url = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=${encodeURIComponent(labels)}`;
+
+  if (url.length > MAX_URL) return fail('Your message is too long to send in one go. Please shorten the details; you can add more once the ticket is open.', 'description');
 
   window.open(url, '_blank', 'noopener');
 });
