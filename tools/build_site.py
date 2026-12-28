@@ -19,7 +19,7 @@ CONTENT = ROOT / "tools" / "content"
 META = json.loads((CONTENT / "meta.json").read_text())
 
 # Public address of the site. Change this one line if the site moves, then rebuild.
-SITE_URL = "https://emeraldwall.github.io/VISHVPlus/"
+SITE_URL = "https://vishvplus.github.io/"
 
 DC_STORE = "https://apps.microsoft.com/detail/9N9BN0W920H2?hl=en-us&gl=IN&ocid=pdpshare"
 VP_STORE = "https://apps.microsoft.com/detail/9P708BJJZGDN"
