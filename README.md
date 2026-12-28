@@ -1,33 +1,40 @@
-Official repo of VISHVPlus.
-The VISHVPlus website is live at: https://vishvplus.github.io/
+# VISHVPlus website
 
-## Updating the website
+Product pages, support form, privacy policy and terms for DesClock and VisaryPDF.
 
-The pages are generated. Edit the generator, not the `.html` files:
+Live at https://vishvplus.github.io/VISHVPlus/
 
-- `tools/build_site.py`: page layouts, product details (apps and websites), navigation and footer.
-- `tools/content/`: text that must stay word for word (privacy policy, terms, support form and FAQs).
-- `assets/style.css` and `assets/main.js`: styles and the small script.
+## Making changes
 
-Then rebuild from the repository root:
+Don't edit the `.html` files. A script writes them, and your changes would be lost on the next build.
+
+| To change | Edit |
+| --- | --- |
+| App pages, home page, menu, footer | `tools/build_site.py` |
+| Privacy policy, terms, support form | the `.html` files in `tools/content/` |
+| FAQs and "last updated" dates | `tools/content/meta.json` |
+| Styles | `assets/style.css` |
+| Script used on every page | `assets/main.js` |
+
+Then run this from the top folder and commit everything it changed:
 
 ```
 python3 tools/build_site.py
 ```
 
-This regenerates every page, minifies the CSS and JavaScript (needs Node.js for `npx esbuild`;
-without it the files are copied unminified) and updates the `?v=` cache-busting value.
+You need Python 3. With Node.js installed, the CSS and JavaScript are minified too.
 
-It also writes `404.html`, `sitemap.xml` and `robots.txt`. If the site moves to another address,
-change `SITE_URL` at the top of `tools/build_site.py` and rebuild.
+## When VisaryPDF 2.8 is in the Store
 
-When VisaryPDF 2.8 is in the Microsoft Store, set `VISARYPDF_2_8 = True` in `tools/build_site.py` and rebuild.
-That switches its page to the version 2.8 text.
+The page text for 2.8 is already written. Set `VISARYPDF_2_8 = True` in `tools/build_site.py` and build.
 
-Share images (1200x630) are in `assets/social/`.
+## If the address changes
 
-## Brand and fonts
+Renaming this repository changes the site's address. Update `SITE_URL` in `tools/build_site.py` and `REPO` in
+`tools/content/support_script.html`, then build. Otherwise links and support tickets go to the wrong place.
 
-- Logos are in `assets/brand/` (colour wordmark, white wordmark, sunrise mark).
-- The font is PT Sans (regular and bold), self-hosted and trimmed to Latin characters in `assets/fonts`,
-  under the SIL Open Font License (see `assets/fonts/LICENSE.txt`).
+## Images and font
+
+- `assets/brand/`: logos
+- `assets/social/`: pictures shown when a page is shared, 1200 x 630. They are not made by the build, so replace them by hand if a page's headline changes.
+- `assets/fonts/`: PT Sans, under the SIL Open Font License (`LICENSE.txt` is in the folder)
