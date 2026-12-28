@@ -1,5 +1,5 @@
 Official repo of VISHVPlus.
-The VISHVPlus website is live at: https://vishvplus.github.io/
+The VISHVPlus website is live at: https://vishvplus.github.io/VISHVPlus/
 
 ## Updating the website
 
