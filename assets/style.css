@@ -206,6 +206,11 @@ a[target="_blank"] .tile-cta::after { content: " \2197"; }
 .clock-time { font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
 .clock-date { font-size: 15px; color: rgba(255, 255, 255, 0.75); }
 
+.clock-minis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 380px; margin-top: 6px; }
+.clock-minis div { background: rgba(255, 255, 255, 0.12); border-radius: 14px; padding: 12px 16px; }
+.clock-minis span { display: block; font-size: 14px; color: rgba(255, 255, 255, 0.8); }
+.clock-minis b { font-size: 22px; font-variant-numeric: tabular-nums; }
+
 /* App window illustration (VisaryPDF) */
 .window {
   border-radius: 16px;

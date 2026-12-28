@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://emeraldwall.github.io/VISHVPlus/sitemap.xml
+Sitemap: https://vishvplus.github.io/sitemap.xml
