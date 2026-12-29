@@ -28,7 +28,7 @@ CONTENT = ROOT / "tools" / "content"
 META = json.loads((CONTENT / "meta.json").read_text())
 
 # Public address of the site. Change this one line if the site moves, then rebuild.
-SITE_URL = "https://vishvplus.github.io/VISHVPlus/"
+SITE_URL = "https://vishvplus.github.io/"
 
 # Set to True once VisaryPDF 2.8 can be downloaded from the Microsoft Store, then rebuild.
 VISARYPDF_2_8 = False
